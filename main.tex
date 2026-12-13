@@ -1,0 +1,2331 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.04in,top=1.02in,bottom=1.03in,headheight=15pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,microtype,booktabs,enumitem,array,fancyhdr,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{25,64,101}
+\hypersetup{
+  colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdftitle={Cross-Weight Algebraic Independence of Dedekind Zeta Values, Arithmetic Equivalence, Higher Borel Regulators, and Hyperbolic Volumes},
+  pdfsubject={Number theory and arithmetic geometry},
+  pdfdisplaydoctitle=true,bookmarksnumbered=true
+}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Peiwei Wu and Qian Peng}
+\fancyhead[R]{\footnotesize Dedekind zeta values, arithmetic equivalence, and higher regulators}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=3pt,topsep=5pt}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\hyphenation{Antigravity framework}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{orbitbound}{Hypothesis \textup{(H-P03)}}
+\newtheorem{example}[proposition]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\newcommand{\src}[2]{\hyperlink{cite.#1}{\textup{#2}}}
+\newcommand{\fieldone}{\mathcal F_1}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\trdeg}{trdeg}
+
+\title{\bfseries Cross-Weight Algebraic Independence of\\
+Dedekind Zeta Values, Arithmetic Equivalence,\\
+Higher Borel Regulators, and Hyperbolic Volumes}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the polynomial relations among the values $\zeta_F(n)$ of arbitrary
+number fields at integers $n\ge 2$, conditional on the period orbit bound
+\textup{(H-P03)} and using the mixed Tate and regulator results of Kupers,
+Rudenko and Sierra. At each weight the exponents are the multiplicities in
+permutation characters of those irreducibles on which complex conjugation has
+an eigenvalue $(-1)^{n-1}$. Opposite parities recover the full characters.
+In particular, $\zeta_F(2)\zeta_F(3)$ and $\zeta_{F'}(2)\zeta_{F'}(3)$ are
+equal for arithmetically equivalent fields and algebraically independent
+otherwise. We give the corresponding ideal for higher Borel regulators and
+classify dependence of nontrialitarian arithmetic hyperbolic volumes in odd
+dimensions at least five. All four theorems hold over both
+$\overline{\mathbb Q}(\pi)$ and the field of all algebraic $1$-motive periods.
+A Frobenius weight argument in Section~\ref{sec:frob} removes the need for
+the Mumford--Tate hypothesis \textup{(H-P05)}. The projection onto the
+equivariant endomorphisms and the recovery of the defining field tower
+are unconditional. All numerical independence assertions remain conditional.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Suppose that two Dedekind zeta functions differ. Can one detect the difference
+from algebraic relations between their values at a prescribed integer?
+At $2$ every totally real field gives an algebraic multiple of a power of
+$\pi$. At $3$ the regulator loses the quadratic character of an imaginary
+quadratic field. The product of the two values removes both obstructions.
+More generally, we show that any fixed pair of opposite parities detects
+precisely the relations among permutation characters, even for nonnormal
+fields and even with all algebraic $1$-motive periods as coefficients.
+
+Two determinant formulas suggest this question. Kupers, Rudenko and
+Sierra \textup{[\src{KRS0}{KRS}, Corollary C]} express a single value by a determinant of real
+periods. In a different setting, OpenAI \textup{[\src{P07}{P07}, \S~15]} computes the determinants
+on subfields of a common equivariant logarithm map. Passing between these
+results requires control of the image of \emph{one} complex comparison orbit
+under real-period projection. Even algebraic independence of the original
+extension coordinates, as considered by Goel \textup{[\src{Go}{Go}, Corollary 1.3]}, leaves a
+linear problem. A cyclic generator imposes a sign on the right, while real
+projection imposes the same sign on the left. These operations commute even
+when complex conjugation is noncentral.
+
+Put $k_0=\overline{\mathbb Q}\subset\mathbb C$, $T=2\pi i$ and $B_0=k_0(\pi)$.
+Let $\mathcal F_1$ be the field over $k_0$ generated by the comparison
+entries of all Deligne $1$-motives over number fields at all embeddings.
+Inverting the matrices gives the same field. The torus $\mathbb G_m$
+supplies $T$, so $B_0\subseteq\mathcal F_1$.
+
+\subsection{The period orbit hypothesis}\label{sec:orbit}
+
+We use the mixed Tate comparison and determinant theorems of Kupers,
+Rudenko and Sierra \textup{[\src{KRS0}{KRS0}, \src{KRS0}{KRS}]} as external results throughout. The only
+additional period hypothesis in Theorems~A--D, for either coefficient field,
+is the following assertion of OpenAI \textup{[\src{P03}{P03}, Theorem 7.3, p.~41]}.
+We reproduce the statement, with its own notation.
+
+\begin{orbitbound}
+\textbf{Theorem 7.3} (Period orbit bound).
+\emph{Let $U$ be a compatibly presented system at a number field point, with Betti to de Rham
+comparison $c_U$. In the Betti marking the identity component of the Zariski closure of the
+dyadic Galois image is defined over $\mathbb Q$. Write $G$ for this rational group. Every
+polynomial over $\overline{\mathbb Q}$ vanishing at $c_U^{-1}$ vanishes on $G(\mathbb
+C)c_U^{-1}$. In particular}
+\[
+ \operatorname{trdeg}_{\overline{\mathbb Q}}\overline{\mathbb Q}(c_U)\ge \dim G.
+\]
+\emph{Here $\overline{\mathbb Q}(c_U)$ is the field generated over $\overline{\mathbb Q}$ by the
+matrix entries in rational Betti and algebraic de Rham bases.}
+\end{orbitbound}
+
+The orbit inclusion is essential. A lower bound for the transcendence
+degree of the full period field does not control a specified family over
+a subfield. In \textup{[\src{P03}{P03}, \S\S~5.3 and 8.1]} the sources are Tate lines, cohomology
+of smooth quasi-projective varieties and cohomology relative to a smooth,
+possibly disconnected, divisor. One may take finite direct sums, tensor
+products and subquotients. Every defining subobject and map must be
+given in rational Betti mixed Hodge structures, filtered algebraic de Rham
+spaces and arithmetic dyadic systems, compatibly with both comparisons.
+Horizontality at a point is automatic. One may enlarge the field of
+definition by a finite extension.
+
+\begin{remark}[The auxiliary hypothesis \textup{(H-P05)}]\label{rem:p05}
+For comparison, OpenAI \textup{[\src{P05}{P05}, \S~1.1, p.~2]} states the following.
+
+\begin{quote}
+For a finite sum $P$ of $1$-motives over a number field, let $G_\ell(P)$ be the identity
+component of the Zariski closure of the Galois image on its rational $\ell$-adic realization,
+again in Betti coordinates. Write $\mathrm{MT}(P)$ for the Mumford--Tate group of the Betti
+mixed Hodge structure.
+
+\smallskip
+\noindent\textbf{Theorem 1.2} (Mumford--Tate conjecture for $1$-motives).
+\emph{For every such $P$ and every prime $\ell$,}
+\[
+ G_\ell(P)=\mathrm{MT}(P)_{\mathbb Q_\ell}.
+\]
+\end{quote}
+Section~\ref{sec:cochar} uses this assertion at $2$ to explain the
+separation by weights. Section~\ref{sec:frob} proves the same separation
+unconditionally with a single good Frobenius. Thus \textup{(H-P05)} is
+dispensable even over $\fieldone$. We give the realization and density
+arguments needed from \textup{[\src{P06}{P06}]} and assume neither its numerical conclusions
+nor any assertion from a formalization.
+\end{remark}
+
+\subsection{Notation}\label{sec:notation}
+
+Embed the fields under consideration in a common finite Galois extension $E/\mathbb Q$. Fix
+$\sigma_0:E\hookrightarrow\mathbb C$, set $G=\Gal(E/\mathbb Q)$ and define $c$ by
+$\overline{\sigma_0}=\sigma_0 c$. For $1\le i\le s$ let $F_i=E^{H_i}$ and
+$\chi_i=\mathrm{Ind}_{H_i}^G1$. For a complex irreducible representation $S_\rho$ (realized over
+$k_0$), put
+\[
+ m_{i,\rho}=\dim S_\rho^{H_i},\quad
+ s_n=(-1)^{n-1},\quad
+ d_{\rho,n}=\frac{\dim S_\rho+s_n\chi_\rho(c)}2,\quad
+ I_n=\{\rho:d_{\rho,n}>0\}.
+\]
+Here $\chi_\rho$ is the trace character. The integer $d_{\rho,n}$ is the dimension of the
+$s_n$-eigenspace of $c$ on $S_\rho$. For a field $F$ of signature $(r_1,r_2)$ write
+\[
+ D_F=|\operatorname{disc} F|,\qquad
+ d_{F,n}=\begin{cases}r_1+r_2& n\text{ odd},\\ r_2& n\text{ even}.\end{cases}
+\]
+Write $\sim_L$ for equality up to a multiplier in $L^\times$. All ranks of integer matrices are
+rational ranks. Empty determinants and products equal one. $W$ is any finite subset of the
+integers at least 2. The statements for infinitely many coordinates mean the union of all finite
+cases.
+
+For a subfield $F=E^H$ we also write $\chi_F$ for the character of
+$\mathbb Q[G/H]$. The symbol $F_1$ in a list of fields is distinct
+from the coefficient field $\mathcal F_1$. The sign $s_n$ refers to
+the Tate index $n$, while the motivic weight of $\mathbb Q(n)$ is $-2n$.
+Write $R^Z_{F,n}$ for the covolume of the image of
+$K_{2n-1}(\mathcal O_F)$ modulo torsion under the Borel regulator in
+Zagier's normalization. We take one coordinate per conjugate pair and
+include the real embeddings precisely for odd $n$. Section~\ref{sec:normal}
+compares the three regulator conventions.
+
+\subsection{Main theorems}\label{sec:results}
+
+Assume \textup{(H-P03)} in all four theorems and let $B$ be either $B_0$
+or $\fieldone$. Use the same choices of bases and determinant coordinates
+in all statements. Kernels of evaluation are ideals in polynomial rings
+over $B$. In a binomial, $u$ and $v$ are nonnegative integral multi-indices.
+
+\begin{mainthm}[Special values]\label{thm:A}
+There are numbers $\Delta_{\rho,n}$, jointly algebraically independent over $B$ for $n\in W,\
+\rho\in I_n$, and $a_{i,n}\in k_0^\times$ such that
+\begin{equation}\label{eq:1}
+ \zeta_{F_i}(n)=a_{i,n}\pi^{n([F_i:\mathbb Q]-d_{F_i,n})}
+             \prod_{\rho\in I_n}\Delta_{\rho,n}^{m_{i,\rho}}.
+\end{equation}
+For $M_n=(m_{i,\rho})_{1\le i\le s,\ \rho\in I_n}$ one has
+\begin{equation}\label{eq:2}
+ \operatorname{trdeg}_B B(\zeta_{F_i}(n):1\le i\le s,\ n\in W)
+ =\sum_{n\in W}\operatorname{rank}M_n.
+\end{equation}
+With normalized variables $Y_{i,n}=X_{i,n}/(a_{i,n}\pi^{n([F_i:\mathbb Q]-d_{F_i,n})})$, the
+kernel of evaluation $X_{i,n}\mapsto\zeta_{F_i}(n)$ is generated by
+\begin{equation}\label{eq:3}
+ Y^u-Y^v,\qquad u,v\ge0\text{ integral},\quad
+ M_n^{\mathsf t}(u_{\bullet,n}-v_{\bullet,n})=0\quad(n\in W).
+\end{equation}
+\end{mainthm}
+
+Single-weight relations thus use projected permutation characters. Section 4 specifies the
+scalars by determinant comparisons and distinguishes this lattice from unscaled identities.
+
+\begin{mainthm}[Opposite parities and arithmetic equivalence]\label{thm:B}
+Fix integers $a,b\ge1$ and write $Z_F=\zeta_F(2a)\zeta_F(2b+1)$. Then
+\[
+ \operatorname{trdeg}_B B(Z_{F_i}:i)=\dim_{\mathbb Q}\langle\chi_i:i\rangle .
+\]
+The kernel on the original variables is generated by $X^u-X^v$ with $\sum_i(u_i-v_i)\chi_i=0$.
+Equality of the Dedekind zeta functions as meromorphic functions implies equality of the
+products. Any two distinct functions give algebraically independent products. On totally real
+fields an odd weight alone has the same property.
+\end{mainthm}
+
+\begin{mainthm}[Higher Borel regulators]\label{thm:C}
+In Zagier's normalization of the Borel covolume,
+\begin{equation}\label{eq:4}
+ R_{F_i,n}^{Z}=b_{i,n}\prod_{\rho\in I_n}\Delta_{\rho,n}^{m_{i,\rho}},
+ \qquad b_{i,n}\in k_0^\times.
+\end{equation}
+In particular,
+\[
+ \trdeg_B B(R_{F_i,n}^Z:i,\ n\in W)=\sum_{n\in W}\rank_{\mathbb Q}M_n.
+\]
+Writing $Y_{i,n}=X_{i,n}/b_{i,n}$, one has
+\[
+ \ker(X_{i,n}\mapsto R^Z_{F_i,n})=
+ \big\langle Y^u-Y^v: M_n^{\mathsf t}(u_{\bullet,n}-v_{\bullet,n})=0
+          \text{ for all }n\in W\big\rangle .
+\]
+For the renormalized and original Borel conventions the additional
+factors are $\pi^{-(n-1)d_{F_i,n}}$ and $\pi^{-nd_{F_i,n}}$, respectively,
+up to rational units. The joint ideal for values and regulators uses two
+copies of each exponent row and their respective scalars.
+\end{mainthm}
+
+\begin{mainthm}[Arithmetic hyperbolic volumes]\label{thm:D}
+Consider a finite family of finite-volume arithmetic hyperbolic manifolds in dimensions
+$2r-1\ge5$ with curvature $-1$. Exclude trialitarian types $^{3}D_4,{}^{6}D_4$ in dimension
+seven. Use the totally real defining field $k$ and, for an outer form, its quadratic innerizing
+extension $\ell/k$. Use a common finite Galois overfield for all these data, with $W$ containing
+all indices $r$ that occur. Define
+\[
+ \psi_M=\begin{cases}
+ \chi_\ell-\chi_k &\text{outer},\\
+ \chi_{\mathbb Q} &\text{inner},
+ \end{cases}
+ \qquad b_{M,\rho}=\langle\psi_M,\chi_\rho\rangle_G .
+\]
+The inner case requires $k=\mathbb Q$ and odd $r$. Then
+\begin{equation}\label{eq:5}
+ \operatorname{trdeg}_B B(\operatorname{vol} M:M)=
+ \sum_r\operatorname{rank}(b_{M,\rho})_{\dim M=2r-1,\ \rho\in I_r}.
+\end{equation}
+In fact each $\psi_M$ is irreducible with $d_{\psi_M,r}=1$, and
+$\operatorname{vol} M\sim_{k_0}\Delta_{\psi_M,r}$ with no remaining power of $\pi$. The rank for
+one dimension counts distinct isomorphism classes of the towers $\mathbb Q\subseteq
+k\subset\ell$, counting the inner case separately. One representative volume per such class and
+dimension gives an algebraically independent family. This classifies the dependence of volumes
+without asserting that the field data determine commensurability.
+\end{mainthm}
+
+The determinant decompositions, the character calculation, the exact
+identities from Brauer relations and the algebraic proportionality of
+volumes attached to the same tower do not use an orbit conjecture. The hypothesis is
+needed to rule out further polynomial relations. Sections~2 and~3
+construct the common comparison and determine its image. Section~4
+proves Theorems~A--C over $B_0$, Section~5 enlarges the coefficient field,
+and Section~6 proves Theorem~D over both fields.
+
+\subsection{A worked example with \texorpdfstring{$S_3$}{S3}}\label{sec:s3}
+
+\begin{example}\label{ex:s3}
+Let $E$ be the splitting field of $X^3-2$. Eisenstein's criterion at $2$
+gives transitivity, and complex conjugation acts as a transposition,
+so $G=S_3$. List $H=G,C_3,C_2,1$ and use the trivial, sign and standard columns. Then
+\[
+ M=\begin{pmatrix}1&0&0\\1&1&0\\1&0&1\\1&1&2\end{pmatrix}.
+\]
+The even columns are the last two and the odd columns the first and last.
+Each submatrix has rank two, their horizontal concatenation has rank three, and the separate
+variables of the two weights give rank four. The joint product relation has exponent difference
+$(2,-1,-2,1)$. In particular the sign representation disappears in odd weight, obscuring the
+distinction between the imaginary quadratic subfield and $\mathbb Q$.
+
+The regulator on $E$ in this example has dimension three in either parity. Its equivariant
+endomorphism algebra has dimension two. Three complex extension coordinates must therefore give
+precisely two independent projected coordinates. Counting all embeddings independently would
+already give the wrong answer.
+
+The even projection kills the rational row, while the odd projection
+identifies the first two rows. The product relation is
+\[
+ Z_{\mathbb Q}^2 Z_E = Z_{E^{C_3}} Z_{E^{C_2}}^2 .
+\]
+The standard representation occurs in both projections. Its block has
+size one in each, although its exponent in the row for $E$ is two.
+\end{example}
+
+\section{From a rational extension to a geometric system}\label{sec:real}
+
+The orbit bound requires a presentation in three realizations. An identity
+between complex periods does not provide the Galois action on an extension.
+We first identify the extension space, then construct its presentation.
+
+\subsection{Realizations and descent of the extension space}\label{sec:descent}
+
+For a number field $L$ work in $\mathrm{MT}(L)$, the mixed Tate heart with rational
+coefficients. By \textup{[\src{DG}{DG}, \S\S~1.1, 1.5--1.6, 2.13--2.16]},
+\begin{equation}\label{eq:6}
+ V_n(L):=K_{2n-1}(L)_{\mathbb Q}
+ =H^1_{\mathrm{mot}}(L,\mathbb Q(n))
+ =\operatorname{Ext}^1_{\mathrm{MT}(L)}(\mathbb Q(0),\mathbb Q(n)).
+\end{equation}
+We write $K_j(-)_{\mathbb Q}=K_j(-)\otimes_{\mathbb Z}\mathbb Q$. Here the Adams summand of
+weight $n$ is the entire indicated rational group. Set $V_n=V_n(E)$. The action of $g$ on
+classes is extension of scalars along the ring automorphism $g$, so applying $h$ first and $g$
+second gives $gh$.
+
+\begin{lemma}[Rational descent]\label{lem:descent}
+Restriction identifies $V_n(L)$ with $V_n(L')^{\Gal(L'/L)}$ for a finite
+Galois extension $L'/L$.
+\end{lemma}
+\begin{proof}
+For finite $L'/L$ restriction followed by transfer on $K$-theory is multiplication by $[L':L]$,
+since the underlying functor on vector spaces is a direct sum of that many copies of the
+identity after choosing an $L$-basis of $L'$. For Galois extensions the reversed composite is
+$\sum_{\gamma\in\Gal(L'/L)}\gamma$ by the decomposition of $L'\otimes_L L'$. This proves
+injectivity and identifies the rational image with the invariants. In particular
+\begin{equation}\label{eq:7}
+ V_n(E^H)=V_n^H,\qquad V_n=V_n(E(i))^{\Gal(E(i)/E)}.
+\end{equation}
+These identifications use rational coefficients even at primes dividing the degree.
+\end{proof}
+
+Take a single extension with quotient $V_n\otimes\mathbb Q(0)$ representing the identity in
+$\operatorname{Hom}(V_n,V_n)$ under~\eqref{eq:6}. Explicitly, form the sum for a basis and push
+out by addition of the Tate kernels. Pullback along $1\mapsto x$ gives an extension $M_x$ of
+class $x$. A change of the basis gives a unique framed isomorphism, since
+$\operatorname{Hom}(\mathbb Q(0),\mathbb Q(n))=0$. This device makes the comparison coordinates
+linear once a Betti splitting is fixed. One can equally work with the direct sum of the
+individual extensions. All statements below concerning a zero-dimensional space are vacuous.
+We denote the resulting universal extension by $\mathcal M_n$. Thus
+\[
+ 0\longrightarrow \mathbb Q(n)\longrightarrow\mathcal M_n
+ \longrightarrow V_n\otimes\mathbb Q(0)\longrightarrow0 .
+\]
+Here $V_n$ in the quotient is a multiplicity space, with trivial arithmetic
+action over $E$.
+
+\subsection{Dyadic realization and naturality before totalization}\label{sec:dyadic}
+
+We record the comparison behind \textup{[\src{P06}{P06}, Lemma 3.1 and Appendix A]} in some
+detail. It is important to use a common comparison on cochains and on maps of motives.
+Equalities of dimensions on weight quotients would say nothing about a Galois extension class.
+
+\begin{lemma}[Compatibility of realizations]\label{lem:comparison}
+On rational mixed Tate motives over a number field, the dyadic realization
+is exact. At a fixed complex embedding its underlying fiber is naturally
+the Betti fiber tensored with $\mathbb Q_2$. The comparison respects tensor
+operations and motivic maps, and on finite diagrams of smooth schemes it
+is defined before totalization. For an integral motivic class of degree one,
+the realizing cocycle can be chosen with all the prescribed finite
+coefficient reductions.
+\end{lemma}
+\begin{proof}
+Over a number field, take the \'etale realization by change of topology and reduction of
+integral geometric motives modulo $2^a$, followed by the inverse of rigidity for $R_a=\mathbb
+Z/2^a$ \textup{[\src{CD}{CD}, Theorem 4.5.2]}. This is the finite-level construction of the adic
+realization \textup{[\src{CD}{CD}, \S~7.2, Theorem 7.2.24]}. The Tate line maps to $\mu_{2^a}$
+by the Kummer sequence. For a smooth separated $X$ of finite type the dual of its homological
+motive gives the usual \'etale cochains. Indeed, testing on each finite \'etale $L$-scheme $D$
+gives
+\[
+ R\operatorname{Hom}(M(D),M(X)^\vee)
+ =R\operatorname{Hom}(M(D\times_L X),1)
+ =R\Gamma_{\mathrm{et}}(D\times_L X,R_a).
+\]
+The first equality uses dualizability. This holds by compactification and resolution in
+characteristic zero, smooth projective duality and the localization triangles for removing
+smooth boundary strata. The second is the cohomological form of rigidity and \'etale homotopy
+invariance, or the six-operation comparison for the structural pushforward. These
+identifications come from adjunction, commute with products and reduction of coefficients and
+are natural in the diagram before forming cones. Taking geometric fibers gives the usual
+cochains with arithmetic action.
+
+After a fixed embedding in $\mathbb C$, invariance under extension of algebraically closed
+fields and Artin comparison \textup{[\src{SGA4}{SGA4}, XVI, 1.6 and 4.1]} identify the
+underlying complexes with singular cochains. The comparison is the natural map to analytic sheaf
+cochains followed by the singular resolution, hence applies to finite diagrams before
+totalization. On the positive loop of $\mathbb G_m$, lifting through the $2^a$-power map
+starting at 1 gives $\exp(2\pi i/2^a)$, fixing the Tate generator in every tensor degree.
+
+For clarity, passing to rational motives preserves this comparison on all morphisms. The systems
+of geometric fiber complexes are perfect and compatible under derived reduction. For smooth
+schemes this follows from finite CW type and comparison, and extends by cones, shifts, twists
+and summands. One can take their derived inverse limit, then invert 2. In fact, in each bounded
+free model over $R_a$ cancel the pairs with invertible differential entries. A quasi-isomorphism
+of the resulting minimal models is an isomorphism in every degree, by reduction to the residue
+field and Nakayama's lemma. Hence one can lift bases successively along the reduction
+equivalences. The limit is perfect with the prescribed reductions. Finite cohomology groups
+satisfy Mittag--Leffler, so the action on the limit cohomology is continuous. The tensor
+comparison is an isomorphism by reduction modulo 2 on perfect complexes.
+
+For naturality we follow \textup{[\src{P06}{P06}, Appendix A.3]}. Dualize the comparison to
+chains. In the presentation of rational geometric motives by smooth schemes without transfers,
+take the plus summand, localize for Nisnevich excision and homotopy invariance, invert Tate and
+split idempotents \textup{[\src{CD}{CDM}, Theorems 11.1.13 and 16.1.4, Corollary 16.2.16]}. On a
+bounded complex of rational linear combinations of schemes replace each scheme by its
+representable right module on the rational linearization of the smooth category. Tensoring this
+complex of projectives with either chain diagram computes its realization by Yoneda, including
+all the linear combinations in the differentials. The natural comparison of diagrams therefore
+induces a comparison on complexes. In each variable the same argument applies to external
+products. Both realizations invert the localized maps, so the comparison commutes with their
+inverses. It commutes with projections, including the rational plus projection, and with
+inversion of Tate. This gives the tensor comparison on rational motivic morphisms. On the mixed
+Tate heart the realizations are concentrated in degree zero by induction on extensions from Tate
+objects. Consequently the functors there are exact.
+
+Finally represent $z\in H^1_{\mathrm{mot}}(L,\mathbb Z(n))$ by the triangle
+\[
+ \mathbb Z(n)\longrightarrow N\longrightarrow\mathbb Z
+      \xrightarrow{z}\mathbb Z(n)[1].
+\]
+At each finite level its extension is free over $R_a$ and has class the \'etale image of $z\bmod
+2^a$. Adjust lifts $e_a$ of $1$ successively, using the surjective reduction on the kernels. The
+compatible differences $\gamma e_a-e_a$ define a continuous cocycle in $\mathbb Z_2(n)$ with
+exactly these reductions. Rationalizing realizes the original rational extension. This proves
+the parts of \textup{[\src{P06}{P06}, Lemma 3.1]} used below, including the integral assertion.
+\end{proof}
+
+\subsection{Compatible presentations by paths and smooth affine varieties}\label{sec:paths}
+
+There are two issues in passing from \textup{[\src{KRS0}{KRS}]} to \textup{[\src{P03}{P03}]}. A
+formula for a \emph{number} as a sum of periods does not supply the extension with its Galois
+action. Also the divisor for a path of length greater than one has crossings.
+
+\begin{lemma}[Generation by paths]\label{lem:paths}
+Every object of $\mathrm{MT}(L)$ occurs as a subquotient of a finite
+tensor construction from Tate objects and finite truncations of paths
+on punctured projective lines over $L$ with rational punctures and distinct
+ordinary rational endpoints.
+\end{lemma}
+\begin{proof}
+Theorem~A of \textup{[\src{KRS0}{KRS}]} identifies its graded Lie coalgebra $\mathcal G(L)$ with
+the motivic Lie coalgebra, and Corollary B gives the framed formulation. We need the following
+categorical consequence. In the canonical graded fiber functor, let $\mathfrak u$ be the Lie
+algebra of the prounipotent radical and let $\mathcal C$ be the full tensor subcategory
+generated by Tate objects and finite truncations of paths on punctured projective lines with
+rational punctures and ordinary or rational tangential basepoints over $L$. Include duals and
+subquotients. The quotient of Tannaka groups gives an injection of the graded dual of its
+unipotent Lie algebra into $\mathfrak u^\vee$ (continuous graded dual). It contains the motivic
+correlators. In fact \textup{[\src{Gon}{Gon}, \S~1.11, (42)--(43)]} constructs them by dualizing
+the special-derivation action on the graded fundamental Lie algebra with a tangential basepoint.
+An element killing the path systems acts trivially on every truncated loop algebra, hence has
+zero pairing with those coefficients. Each fixed coefficient uses only finite length, since the
+positive degree derivation is read on generators modulo a finite length and the puncture set is
+finite. This is the genus-zero motivic case of that construction, available by
+\textup{[\src{DG}{DG}, Theorem 4.4]}.
+
+The correlators span $\mathcal G(L)$ by \textup{[\src{KRS0}{KRS0}, Theorem C.a]}, and their
+images are precisely these motivic correlators by \textup{[\src{KRS0}{KRS0}, Theorem 7.29]} and
+\textup{[\src{KRS0}{KRS}, Theorem A]}. The injection is therefore onto in each degree. A
+quotient of prounipotent groups inducing an isomorphism on graded Lie algebras here is an
+isomorphism, by the grading, finite nilpotent quotients and the characteristic-zero exponential.
+The Tate torus is present. Thus $\mathcal C=\mathrm{MT}(L)$ by Tannaka duality
+\textup{[\src{Del}{DM}, \S~2]}. In particular each of our finitely many extensions is a
+subquotient of a finite tensor construction. Equivalently, every coefficient of a finite
+comodule over the union of the coordinate algebras occurs in some finite stage. This explains
+why passing through indecomposables is sufficient.
+
+\paragraph{Tangents and loops.}
+Use \textup{[\src{DG}{DG}, \S\S~4.4--4.11]} and \textup{[\src{P06}{P06}, \S~3.1]}. There are
+arbitrarily many auxiliary ordinary rational points. Loops based at $x$ are obtained on
+functions by the injection from the dominant map $(p,q)\mapsto p^{-1}q$ from two paths with
+common ordinary endpoints $x,z$. The map is surjective after trivializing the torsor. For a
+nonzero tangent at $a$ transport its local monodromy back to $x$. Modulo winding this gives a
+closed immersion into the Tate-twisted loop Lie algebra \textup{[\src{DG}{DG}, Lemmas
+4.5--4.7]}. This assertion is for the inverse limit. The top degree of a fixed nilpotent
+truncation can enlarge the stabilizer. The continuous linear functions on the Lie algebra are
+obtained from the augmentation ideal modulo its square. For a second puncture $b$, a coordinate
+$u$ taking $a,b$ to $0,\infty$ records the missing winding by a Kummer path from 1 to
+$du_a(v)/u(x)$, with $v$ the tangent. Local monodromy maps isomorphically to the loop group of
+$\mathbb G_m$, so this path and the quotient recover the original path by \textup{[\src{DG}{DG},
+Lemma 4.9]}. Ratio one gives the split loop case. With at most one puncture the geometric
+unipotent fundamental group is trivial. Two tangential endpoints reduce to two such paths by
+composition through an ordinary point. On functions the latter operation is injective, again by
+torsor trivialization. These maps are motivic over $L$ by \textup{[\src{DG}{DG},
+\S\S~2.14--2.15, 4.11]}. In a quotient of the union of finite subobjects one may lift a basis of
+the desired finite subobject, choose a single finite stage containing all lifts and take the
+inverse image there. Thus these arguments only require finitely many ordinary distinct-endpoint
+systems.
+\end{proof}
+
+Put $Y=\mathbb A^1_L\setminus\Sigma$ with finite rational $\Sigma$, and let $o,z\in Y(L)$ be
+distinct. For $j\ge1$ set $X=Y^j$ and let $D$ be the union of the $b=j+1$ faces of the string
+$o,t_1,\ldots,t_j,z$, each face identifying two consecutive entries. Beilinson's path
+description \textup{[\src{DG}{DG}, Proposition 3.4, \S\S~3.6--3.13]} gives the length-$\le j$
+function object in $H^j(X,D)$. We spell out the compatibility of the comparison of complexes,
+following \textup{[\src{P06}{P06}, Proposition 3.2]}. This also verifies the extension from the
+puncture sets used there.
+
+\begin{lemma}[The ordinary path pair]\label{lem:ordinary}
+The alternating complex of the face intersections, augmented by $X$ and
+shifted by $[j]$, maps quasi-isomorphically to the normalized path complex
+of lengths at most $j$. This identification is compatible with all three
+realizations.
+\end{lemma}
+\begin{proof}
+The pullbacks on cochains give a simplicial object in cochain complexes from the diagram $Y^s$,
+with cofaces inserting endpoints or repeating coordinates and codegeneracies forgetting
+coordinates. Use the normalized quotient by degenerate terms. Using $o$ to split off the
+constants, the reduced cochains of $Y$ are $\mathbb Q(-1)[-1]\otimes\mathbb Q[\Sigma]$ by
+localization. In length $s$, K\"unneth gives their $s$-fold tensor shifted by $[s]$,
+concentrated in total degree zero. For the relative model take the alternating closed-cover
+resolution augmented by $X$ and shift by $[j]$. The full face intersection is empty. Omitting a
+set $S$ of $s+1$ faces leaves $s$ free blocks, hence a copy of $Y^s$ in column $-s$.
+Number the faces from zero and let $B$ be the set of imposed faces.
+Multiply its summand by
+\[
+ (-1)^{\sum_{b'\in B} b'+\binom{|B|}{2}}.
+\]
+Deletion of position $i$ of $S$ now has sign $(-1)^{s+i}$ and the vertical
+differential has sign $(-1)^s$. Indeed, the newly imposed face of label $b'$ has $b'-i$ predecessors in $B$, the
+basis exponent changes by $b'+|B|$, and the shift contributes $j$. Summing the copies and
+passing to the normalized quotient is now a chain map. For comparison with
+\textup{[\src{DG}{DG}, \S\S~3.6, 3.11]} reverse the $s$ coordinates and multiply an internal
+degree $q$ cochain by $(-1)^{qs}$. Reversal exchanges $i$ and $s-i$. The multiplier changes by
+$(-1)^s$ for a vertical step and $(-1)^q$ for a horizontal one, giving exactly the signs used
+here.
+
+Filter by normalized degree $h$ in the Dold--Kan decomposition, keeping summands of degree at
+most $h$. A face of a degenerate simplex either retains the normalized degree or lowers it. On
+graded piece $h$ the source indexes a copy of normalized degree $h$ by each nonempty
+$S\subseteq[0,j]$ weakly increasingly labeled onto $[0,h]$. A deletion losing a label gives
+zero. Keep the subcomplex where $j$ alone bears label $h$. Modulo it, append $j$ with label $h$
+when absent and give zero when present. Deletion of the appended entry has positive sign, the
+other deletions cancel in pairs or enter the kept subcomplex, and the vertical differential
+anticommutes by the change of column. This contracts the quotient. Removing $j$ in the kept
+subcomplex reduces to $(j-1,h-1)$ with the shift, and for $h=0$ only $\{j\}$ remains. Induction
+leaves the copy on $\{j-h,\ldots,j\}$ mapping identically to the normalized term. This proves
+the quasi-isomorphism by the finite filtration.
+
+The closed-cover resolution is exact on stalks by the simplex resolution. Its smooth
+intersections compute the mixed Hodge and de Rham realizations by proper cohomological descent
+\textup{[\src{Del}{Del}, Example 5.3.7, Proposition 8.1.20 and \S\S~8.3.3--8.3.9]}. Indeed the
+\v{C}ech nerve of the disjoint union of the faces is proper over the union. Restricting to
+weakly increasing lists preserves the resolution on every stalk, and normalizing out repetitions
+gives the alternating complex. The product compactifications $(\mathbb P^1)^s$ have normal
+crossing boundaries. Coordinate maps respect logarithmic forms and both filtrations with the
+same column shifts. The same d\'ecalage of the weight filtration applies after derived global
+sections on both sides \textup{[\src{DG}{DG}, \S~1.5]}. Section 2.2 gives arithmetic
+compatibility before taking the total complex. None of these arguments requires a particular
+cardinality of $\Sigma$.
+\end{proof}
+
+Although $X$ is smooth, the faces of $D$ intersect. We replace this pair by
+an absolute cohomology group to meet the smoothness condition in \textup{[\src{P03}{P03}]}.
+
+Write $f'_a$ for the successive difference defining face $a$, now numbered from $1$ to $b$. Form
+\[
+ Z=\{u_av_a=f'_a\ (1\le a\le b)\}\subset X\times\mathbb A^{2b},
+ \qquad e=\prod_a(1-e_a^*),
+\]
+where $e_a$ replaces $(u_a,v_a)$ by $(1,f'_a)$.
+
+\begin{lemma}[Smooth affine suspension]\label{lem:susp}
+The scheme $Z$ is smooth affine. The relative path object is a Tate twist
+of a direct summand of its absolute cohomology, with projector $e$.
+\end{lemma}
+\begin{proof}
+At any common zero the chosen edges of the string form chains with at most one fixed endpoint
+each, since $o\ne z$. The corresponding differentials are independent by successively deleting
+free end vertices. The Jacobian rows with $u_a=v_a=0$ thus have full rank, and the others have
+independent fiber pivots. This gives a smooth affine $Z$. The retractions
+commute and are idempotent, so $e$ is a projector.
+
+Write $Z_D$ for the inverse image of $D$ and $Z^\circ$ for the open with all $u_a\ne0$. In
+\[
+ eH^*(Z)\ \longleftarrow\ eH^*(Z,Z_D)\
+ \longrightarrow\ eH^*(Z^\circ,Z^\circ\cap Z_D)
+\]
+both arrows are isomorphisms. On the inverse image of any nonempty face intersection a vanishing
+factor $uv=0$ contracts to the origin and then to $(1,0)$, so the corresponding retraction is
+homotopic to the identity. The closed-cover spectral sequence gives $eH^*(Z_D)=0$.
+
+For the other arrow compare relative derived direct images on $X$. Off $D$ they agree. In a
+polydisc at $D$ take vanishing $f'_a$ as coordinates. Scale them by $t^2$ for $t$ from 1 to 0
+and their pairs $(u_a,v_a)$ by $t$. For the other factors hold $u_a$ fixed and recompute $v_a$.
+On $Z^\circ$ use this latter rule for every factor. Both homotopies preserve the respective
+pairs and end over $D$. Thus all relative stalks there vanish.
+
+Finally $Z^\circ=X\times\mathbb G_m^b$ and $e$ selects $H^1$ in every torus factor. This proves
+\begin{equation}\label{eq:8}
+ H^j(X,D)(-b)\simeq eH^{j+b}(Z).
+\end{equation}
+The homotopies test isomorphisms on the Betti spaces alone. The arrows are algebraic
+restrictions, forgetful maps and exterior products, with the closed unions computed by their
+smooth faces (over $f'_a=0$ split into $u_a=0$ and $v_a=0$). Comparison and functoriality give
+the other realizations. This is \textup{[\src{P06}{P06}, Lemma 3.3]} with arbitrary punctures.
+\end{proof}
+
+\begin{proposition}[Admissibility]\label{prop:admissible}
+The extensions $\mathcal M_n$ and their twists, simultaneously for every
+finite set of weights, admit compatible presentations in the sense of
+\textup{(H-P03)} after finite extension of the field of definition.
+\end{proposition}
+\begin{proof}
+Apply Lemmas~\ref{lem:paths}--\ref{lem:susp} to the finite objects in
+question. The puncture at infinity can be arranged by a rational change
+of coordinate. Lemma~\ref{lem:comparison} gives compatibility on the maps
+exhibiting the subquotients.
+Duals of mixed Tate objects of rank $q$ use $\bigwedge^{q-1}$ and the inverse of the
+determinant, a Tate line. On cohomology start with the free integral quotient. Take the
+saturated intersection on a subspace and the quotient lattice on a quotient. Completion at 2
+commutes with these operations and the resulting sequences remain exact modulo $2^a$.
+Commensurable lattices can be stabilized after finite extension. This finishes the compatible
+presentations required in \S~1.1.
+\end{proof}
+
+\section{The regulator as a generic equivariant operator}\label{sec:reg}
+
+The main point is to determine the action of the translation subgroup
+on a regulator matrix. We compute this group over a totally imaginary
+extension, return to the original field by restriction, and impose the
+two signs separately. Only the last step, in Section~\ref{sec:generic},
+uses the period orbit hypothesis.
+
+\subsection{Dyadic injectivity and the algebraic envelope}\label{sec:env}
+
+Let $L=E_0=E(i)$, possibly equal to $E$. It is totally imaginary, even when $E$ is totally real.
+We give the argument of \textup{[\src{P06}{P06}, Lemma 4.1]} in this generality. See also
+\textup{[\src{XP1}{XP1}, Lemma 2.3]} for the number-field extension of the argument. Write
+$B^j_q=H^j_{\mathrm{mot}}(L,\mathbb Z(q))$.
+
+\begin{proposition}[Dyadic regulator injectivity]\label{prop:inject}
+The realization of the extensions of Section~\ref{sec:descent} induces an
+injection $V_n\otimes\mathbb Q_2\to H^1(L,\mathbb Q_2(n))$ for $n\ge2$.
+\end{proposition}
+\begin{proof}
+We first prove finite generation of $B^1_n$ for $n\ge2$. In the strongly convergent
+Bloch--Lichtenbaum spectral sequence \textup{[\src{FS}{FS}, Theorem 13.6]}
+\[
+ E_2^{a,b}=B^{a-b}_{-b}\Longrightarrow K_{-a-b}(L),
+ \qquad d_r:(a,b)\mapsto(a+r,b+1-r),
+\]
+the term of interest is $(1-n,-n)$. The incoming and outgoing bidegrees have motivic degrees
+$2-2r$ and $2r$. We check vanishing integrally.
+\begin{itemize}
+\item Negative twists vanish, as does $j>q$ for $q\ge0$, since the simplex in the higher Chow
+complex has dimension $2q-j<q$ or the chain degree is negative.
+\item In the remaining range the rational group is the weight-$q$ Adams part of
+$K_{2q-j}(L)_{\mathbb Q}$. The number field calculation \textup{[\src{B74}{B74}, \src{DG}{DG}
+\S~1.6]} permits only motivic degrees 0 and 1, with $K_0$ in weight zero and $K_{2h-1}$ in
+weight $h$. Thus for $j<0$ or $j\ge4$ the group is torsion.
+\item Its $p$-torsion is a quotient of $H^{j-1}_{\mathrm{mot}}(L,\mathbb F_p(q))$, which equals
+$H^{j-1}(L,\mathbb F_p(q))$ for $j-1\le q$ by Beilinson--Lichtenbaum \textup{[\src{FS}{V},
+Theorems 6.16--6.17]}. The latter vanishes in negative degrees and in degrees at least 3. Indeed
+$\operatorname{cd}_p(L)=2$ at every prime by the cohomological dimension theorem for number
+fields \textup{[\src{NSW}{NSW}, Chapter VIII]}. In particular $\operatorname{cd}_2(L)=2$ because
+$L$ has no real places. This excludes all torsion in the stated degrees.
+\end{itemize}
+Hence $B^1_n=E_\infty^{1-n,-n}$ is a subquotient of $K_{2n-1}(L)$. In Quillen localization
+\[
+ K_{2n-1}(\mathcal O_L)\longrightarrow K_{2n-1}(L)
+ \longrightarrow\bigoplus_{\mathfrak p}K_{2n-2}(\kappa(\mathfrak p))
+\]
+the left group is finitely generated and the right group vanishes by the finite-field
+calculation \textup{[\src{Q}{Q}]}. This proves finite generation. The incoming finite-field
+terms in degree $2n-1$ are torsion, so passing from the ring of integers to the field also
+preserves the rational group.
+
+For every $a\ge1$ the coefficient sequence and the finite-coefficient comparison give
+\begin{equation}\label{eq:9}
+ B^1_n/2^a B^1_n\hookrightarrow
+ H^1_{\mathrm{mot}}(L,\mathbb Z/2^a(n))
+ \xrightarrow{\sim}H^1(L,\mathbb Z/2^a(n)).
+\end{equation}
+The prime-power statement follows also by induction from the mod-2 comparison applied to the
+coefficient triangles, using the isomorphism through degree $n$ and injectivity one degree
+further, or from \textup{[\src{CD}{CD}, \S~7.1.7]} by comparing the integral coefficient
+sequences in degrees 1 and 2. No surjectivity of the first arrow is needed.
+
+Choose a rationally independent list in $V_n$ and restrict it to $L$ by~\eqref{eq:7}. Clear
+denominators separately to get $z_j\in B^1_n$. Let $u_j$ be the integral realizing cocycles of
+\S~2.2. If $\sum b_j u_j$ is the coboundary of $v$ over $\mathbb Q_2(n)$, multiply all $b_j$ and
+$v$ by the same power of two so they are integral. Reduction and~\eqref{eq:9} show that $\sum
+(b_j\bmod 2^a)z_j=0$ in $B^1_n/2^aB^1_n$ for all $a$. The inverse limit is $B^1_n\otimes\mathbb
+Z_2$ by finite generation. Inverting 2 gives a dependence among the $z_j$ after scalar extension
+to $\mathbb Q_2$, hence all $b_j$ vanish. We have proved
+\begin{equation}\label{eq:10}
+ V_n\otimes\mathbb Q_2\hookrightarrow H^1(L,\mathbb Q_2(n)).
+\end{equation}
+This is the higher \'etale regulator injectivity required here. Soul\'e's work
+\textup{[\src{Q}{So}]} provides classical context for the \'etale Chern maps. The proof of
+\eqref{eq:10} specifies the integral realization and treats the dyadic prime directly.
+\end{proof}
+
+\begin{remark}
+The preliminary extension to $E(i)$ prevents a real place from contributing
+dyadic cohomology in arbitrarily high degrees. Descent uses division by the
+degree only after passing to characteristic zero. At $n=1$ localization
+would involve $K_0$ of the residue fields and $L^\times$ need not be
+finitely generated.
+\end{remark}
+
+Include $\mathbb Q(1)$ and the universal extensions of \S~2.1 for all weights in $W$. In
+rational Betti splittings, let
+\[
+ U_n=\operatorname{Hom}_{\mathbb Q}(V_n,\mathbb Q(n)_B),\qquad U=\prod_{n\in W}U_n .
+\]
+These are the degree-$n$ vector quotients of the unipotent abelianization seen by this list. On
+the extension alone a Galois element has block matrix
+$\left(\begin{smallmatrix}\chi_2^n&u_n\\0&1_{V_n}\end{smallmatrix}\right)$,
+where $\chi_2$ is the dyadic cyclotomic character. Using the Tate generator of \S~2.2, the
+closure $D$ over $\mathbb Q_2$ is contained in $U\rtimes\mathbb G_m$ after base change, with $t$
+acting on $U_n$ by $t^n$. The projection to the torus is onto because $\chi_2$ has infinite
+image.
+
+\begin{proposition}[The translation group]\label{prop:env}
+The Zariski closure $D$ is the whole semidirect product, also after any
+finite extension of $L$.
+\end{proposition}
+\begin{proof}
+In characteristic zero a closed subgroup of a vector group is a linear subspace. For instance
+over an algebraic closure it contains the line through each point by taking integer multiples
+and Zariski closure, and descends by linear equations. Thus $D\cap U$ is a subspace stable under
+the entire torus. If proper, the distinct characters $t^n$ give a weight $n$ and a nonzero
+linear combination of basis coordinates in that weight annihilating it. Equivalently choose
+$0\ne x\in V_n\otimes\mathbb Q_2$ vanishing under all those translations. The representation on
+the Tate line and the lift of $x$ then factors through $D/(D\cap U)=\mathbb G_m$. It splits by
+diagonalizability, contradicting~\eqref{eq:10}. Hence
+\begin{equation}\label{eq:11}
+ D=(U\rtimes\mathbb G_m)_{\mathbb Q_2}.
+\end{equation}
+The argument is the vector-quotient version of \textup{[\src{P06}{P06}, Proposition 4.2]}. The
+motivic group on these extensions is also contained in the indicated semidirect product by the
+fixed graded pieces, and contains the arithmetic image after scalar extension by \S~2.2. Thus
+\eqref{eq:11} identifies the whole relevant motivic quotient as well. We have used neither
+independence of all possible iterated extensions nor a second copy of $U_n$ at a second
+embedding. A finite extension replaces the Galois group by a subgroup of finite index. A
+connected algebraic group cannot be a finite union of translates of a proper closed subgroup of
+smaller dimension. Consequently~\eqref{eq:11} persists.
+\end{proof}
+
+\subsection{Conjugates, finite \texorpdfstring{\'etale}{etale} pushforward and comparison
+matrices}\label{sec:conjs}
+
+For a class $x$ represented by $M_x$, functoriality of scalar extension gives
+\begin{equation}\label{eq:12}
+ (gM_x)_{\sigma_0}\simeq(M_x)_{\sigma_0 g},\qquad
+ \overline{\sigma_0 g}=\sigma_0 c g.
+\end{equation}
+Indeed $a\in E$ acts through $\sigma_0(g(a))$ on either base change. If the module action is
+written using $\sigma_0 g^{-1}$ instead, the inverses in the indexing of the functions below
+have to be changed accordingly. We retain~\eqref{eq:12}. The identity $\overline{\sigma_0
+g}=\sigma_0 g c$ would in general be false.
+
+We explain both ways of assembling the data. Over $E$ include all $M_{gx}$ at $\sigma_0$. The
+extension of a linear combination of classes is the corresponding pullback and pushout of a
+direct sum. Uniqueness of the framed identifications gives~\eqref{eq:12} on comparisons, up to
+the rational Betti lift choices described below. On the kernel of the Tate character the
+translation of the $gx$ entry is exactly the evaluation of one functional at $gx$. Changes of
+rational Betti splitting do not affect these translations.
+
+\begin{lemma}[Additive induction]\label{lem:induction}
+Finite \'etale pushforward of these systems is compatible with the three
+realizations. On the connected translation group the conjugate coordinates
+of a class $x$ are the values of a single functional on $Gx$.
+\end{lemma}
+\begin{proof}
+Let $\operatorname{Res}_{E/\mathbb Q}$ on systems denote finite \'etale pushforward, or additive
+induction. For a geometric source compose its structural morphism with $\operatorname{Spec}
+E\to\operatorname{Spec}\mathbb Q$. The result is smooth quasi-projective over $\mathbb Q$ and
+splits geometrically into the disjoint conjugates. Its Betti space is their direct sum, its de
+Rham space is the original one regarded over $\mathbb Q$, split by the embedding idempotents
+after algebraic base change, and its dyadic space is the induced representation. This follows by
+base change and the decomposition of $E\otimes_{\mathbb Q} k_0$. Relative pairs behave in the
+same way. For tensors select the common-embedding summands of the tensor of the pushforwards by
+the diagonal idempotent of the finite \'etale algebra (the idempotent of the diagonal in
+$\operatorname{Spec}(E\otimes_{\mathbb Q} E)$). It preserves all three realizations. Sums and
+subquotients pass through exact pushforward. This proves admissibility over $\mathbb Q$ for the
+induced presentation over $E$, and any finite enlargement used for a presentation can equally be
+handled by induction from that enlargement and selection after base change. In contrast, the
+cohomology of the product defining geometric Weil restriction can contain additional tensor
+summands.
+
+After restriction to $\Gal(\overline{\mathbb Q}/E_0)$ the induced system splits into conjugates.
+For a list spanning $V_n$, its translations identify with the image of
+\[
+ t\longmapsto\big(t(gx)\big)_{g,x}.
+\]
+Indeed the pullback maps for the linear combinations force these coordinates, and projection to
+a basis gives all functionals by~\eqref{eq:11}. For one class $x$ alone the analogous assertion
+uses the span of $Gx$. We shall choose a cyclic generator. Inducing introduces finite
+permutation action, removed on the identity component. Passing from $E$ to $E(i)$ can enlarge
+the full $K$-group, but restriction of a functional to the subspace~\eqref{eq:7} is onto. No
+factor two enters the translation dimension. Thus a single embedding of
+$E_0$ extending $\sigma_0$ suffices for the application of (H-P03).
+\end{proof}
+
+\paragraph{Comparison direction.}
+Let $b_n$ be the rational Betti generator of $\mathbb Q(n)$ and $d_n$ the de Rham generator. The
+positive loop pairs with $dz/z$ to give $T$ for $\mathbb Q(-1)=H^1(\mathbb G_m)$ in the de
+Rham-to-Betti direction. Duality and tensor powers therefore give
+$c_{\mathbb Q(n)}(b_n)=T^nd_n$ in the
+Betti-to-de Rham direction. Write $d_0$ for the unique lift of 1 in $F^0$ of the extension,
+since $F^0\mathbb Q(n)_{\mathrm{dR}}=0$ and the quotient map is strict. For a rational Betti
+lift $b_0$ use ordered bases $(b_n,b_0)$ and $(d_n,d_0)$. The two matrices are
+\begin{equation}\label{eq:13}
+ C_\sigma=c_{M_x,\sigma}=
+ \begin{pmatrix}T^n&\alpha_\sigma(x)\\0&1\end{pmatrix},
+ \qquad P_\sigma=C_\sigma^{-1}=
+ \begin{pmatrix}T^{-n}&-T^{-n}\alpha_\sigma(x)\\0&1\end{pmatrix}.
+\end{equation}
+The extension coordinate $b_0-C_\sigma^{-1}d_0$ is $T^{-n}\alpha_\sigma b_n$, hence represents
+$\alpha_\sigma$ modulo $T^n\mathbb Q$ when $b_n$ is identified with $T^n$. The opposite choice
+of difference changes every such coordinate by a sign. Replacing $b_0$ by $b_0+q b_n$ adds
+$qT^n$ to $\alpha_\sigma$.
+
+Include $M_x(-n)$ in the system. In the twisted bases
+\begin{equation}\label{eq:14}
+ P_{M_x(-n),\sigma}=T^nP_\sigma=
+ \begin{pmatrix}1&-\alpha_\sigma(x)\\0&T^n\end{pmatrix}.
+\end{equation}
+Thus $-\alpha_\sigma$ is an entry of the inverse comparison. Equivalently one can use the
+dual, whose inverse comparison is $C_\sigma^{\mathsf t}$. For the untwisted matrix alone the
+direct extraction of $\alpha_\sigma$ would require the multiplier $-T^n$. We shall always
+include the twists when speaking of a rational linear functional on $c_{\mathrm{system}}^{-1}$.
+
+\paragraph{Real Frobenius.}
+On rational Betti spaces $F_\infty$ transports the lift to the conjugate embedding and sends
+$b_n$ to $(-1)^n b_n$, since it reverses the positive loop. The de Rham lift is transported to
+the canonical lift by semilinearity. If
+$F_\infty b_{0,\sigma}=b_{0,\bar\sigma}+q b_{n,\bar\sigma}$, comparison on the lift gives
+\begin{equation}\label{eq:15}
+ \overline{\alpha_\sigma}=\alpha_{\bar\sigma}+qT^n .
+\end{equation}
+On the Tate line this same compatibility reads $\overline{T^n}=(-1)^nT^n$. We can choose $q=0$
+simultaneously and linearly. At $\sigma_0$, complex conjugation on the universal extension
+followed by the identification of the conjugate universal extension induces a rational
+involution $J$ on the Betti space covering $x\mapsto cx$ and acting by $(-1)^n$ on the kernel.
+To see the identification, the conjugate extension has class $x\mapsto cx$ and so is the
+pullback by $c$ of the original one. The square is the identity by uniqueness of a map with the
+prescribed end maps. For any rational section $b$ replace it by
+\[
+ b'(x)=\tfrac12\big(b(x)+Jb(cx)\big).
+\]
+This still lifts $x$ and satisfies $Jb'(x)=b'(cx)$. Transport these lifts by~\eqref{eq:12}. In
+these choices, writing $\alpha_n(x)=\alpha_{\sigma_0}(x)$, we have exact equalities
+\begin{equation}\label{eq:16}
+ \alpha_{\sigma_0 g}(x)=\alpha_n(gx),\qquad
+ \overline{\alpha_n(gx)}=\alpha_n(cgx).
+\end{equation}
+For a real embedding the same averaging works on a single fiber.
+
+\subsection{Real projection and the normalization of the Borel regulator}\label{sec:normal}
+
+As real vector spaces $\mathbb C=T^n\mathbb R\oplus T^{n-1}\mathbb R$. Projection along the first summand is
+\begin{equation}\label{eq:17}
+ p_n([z])=\frac{z-(-1)^n\bar z}{2}
+         =\frac{z+s_n\bar z}{2}\quad\text{in }T^{n-1}\mathbb R.
+\end{equation}
+It kills even an arbitrary real multiple of $T^n$ and fixes $T^{n-1}\mathbb R$, proving the
+assertion on $\mathbb C/T^n\mathbb Q$. For odd $n$ it is $\Re z$, and for even $n$ it is $i\Im
+z$. Thus
+\begin{equation}\label{eq:18}
+ L_n(x):=p_n([\alpha_n(x)])=
+       \tfrac12\big(\alpha_n(x)+s_n\alpha_n(cx)\big),\qquad
+ L_n(cx)=s_n L_n(x).
+\end{equation}
+In arbitrary lifts the right side needs the term $s_n qT^n/2$ from~\eqref{eq:15}. For instance,
+at $n=2$ changing just one lift by $b_2$ introduces a real component into the proposed imaginary
+projection. In the coordinated lifts the two entries in~\eqref{eq:14} with coefficients
+$-1/2,-s_n/2$ give~\eqref{eq:18} exactly. This is a rational linear functional of the indicated
+enlarged inverse comparison matrix, including in the embedding-split de Rham basis of the
+induced system. That basis is algebraic as permitted in (H-P03). No complex conjugation of a
+variable point of the orbit is being taken.
+
+\begin{lemma}[Normalization]\label{lem:normal}
+Define the real-valued functional $\ell_{n,\sigma}(x)=i^{1-n}p_n([\alpha_\sigma(x)])$, so the
+imaginary line is turned into a real line by an algebraic factor. For any rational basis
+$x_1,\ldots,x_d$ of $V_n(F)$, with $d=d_{F,n}$, take one embedding per conjugate pair and
+include real embeddings only for odd $n$. Then
+\begin{equation}\label{eq:19}
+ \begin{aligned}
+  \det(\ell_{n,\sigma_j}(x_i))_{j,i}&\sim_{\mathbb Q} R^Z_{F,n},\\
+  \zeta_F(n)&\sim_{\mathbb Q}
+    \frac{\pi^{n([F:\mathbb Q]-d)}}{\sqrt{D_F}}\,
+    \det(\ell_{n,\sigma_j}(x_i))_{j,i}.
+ \end{aligned}
+\end{equation}
+The determinant is nonzero. In particular the regulator gives an isomorphism after extension to $\mathbb R$.
+\end{lemma}
+\begin{proof}
+There is a normalization issue because \textup{[\src{KRS0}{KRS}, \S~7.1]} initially permits
+arbitrary real scalars. We resolve it without identifying two a priori different rational
+isomorphisms from $K$-theory. Use \textup{[\src{KRS0}{KRS}, Theorem A]} to transport the kernel
+of the cobracket to primitive motivic classes, identified with~\eqref{eq:6} by duality between
+the Lie abelianization and extensions. For this last identification, split the weight torus. An
+extension gives on the unipotent radical the additive map $u\mapsto u b_0-b_0$, of torus
+character $t^n$. Conversely any such homogeneous functional gives the triangular action, and
+changing the torus splitting does not change the functional on the abelianization. Vanishing on
+brackets is exactly the primitive condition.
+
+Hodge realization of the correlators agrees with the realization of their motivic images
+\textup{[\src{KRS0}{KRS0}, Theorem 7.29, \src{CMRR}{CMRR} \S~5.2, \src{KRS0}{KRS} \S~7.3]}. On
+primitives the real period factors through
+$\operatorname{Ext}^1_{\mathbb R\text{-MHS}}(\mathbb R(0),\mathbb R(n))=\mathbb C/T^n\mathbb R$
+by the real-linear pairing of \textup{[\src{Gon}{Gon}, Lemma 1.13, (45)--(47)]}. In that
+construction projecting to generators acts identically on the primitive subspace. Consequently
+in the normalization of \textup{[\src{KRS0}{KRS}, \S~7.4.3]}, the functional on these classes is
+$\lambda'_n\ell_{n,\sigma}$ for a single real scalar depending only on the Tate framing and the
+weight. This follows from real linearity on a one-dimensional real space, with the same
+comparison of the Tate lines at every embedding. Nonvanishing follows from
+\textup{[\src{KRS0}{KRS}, Corollary C]} for $\mathbb Q(i)$, which has $d=1$ for every $n\ge2$.
+For the projection on primitives compare also \textup{[\src{DF}{Dup}, Example 8.5]} and
+\textup{[\src{XP1}{XP1}, Lemma 6.1]}.
+
+We determine the scalar up to rational units. For $F=\mathbb Q(i)$ use the polylogarithm motive
+at $i$ of \textup{[\src{DF}{DF}, Theorems 3.3, 3.9, (1.2)]}. It is an extension of
+$\mathrm{Sym}^{n-1}K(i)(-1)$ by $\mathbb Q(0)$, where $K(i)$ is Kummer. The Kummer class is
+torsion before rationalization, hence this quotient splits into the Tate lines $\mathbb Q(-j)$
+for $1\le j\le n$. Pull back along its top line $\mathbb Q(-n)$. To check the resulting entry
+explicitly, the last column of the de Rham-to-Betti matrix has first entry $\mathrm{Li}_n(i)$
+and entries
+\[
+ T^j(\log i)^{n-j}/(n-j)!,\qquad 1\le j\le n
+\]
+below it. With $\log i=T/4$ the latter vector is $T^n$ times a rational vector with last entry
+1. This is exactly the Betti line of the top summand in the quotient, since the canonical graded
+de Rham splitting is functorial and the column is the top graded de Rham vector. Lifting this
+rational vector with first coordinate zero leaves $\mathrm{Li}_n(i)$ as extension entry, up to
+rational frame choices. Twisting back and comparing with~\eqref{eq:14} only changes its sign.
+Separating the even and odd terms of $\sum_{m\ge1}i^m/m^n$ gives
+\[
+ \begin{aligned}
+  \Im\mathrm{Li}_n(i)&=\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^n}=\beta(n)
+       &&(n\ \text{even}),\\
+  \Re\mathrm{Li}_n(i)&=2^{-n}\sum_{m\ge1}\frac{(-1)^m}{m^n}
+       =-2^{-n}(1-2^{1-n})\zeta(n) &&(n\ \text{odd}).
+ \end{aligned}
+\]
+Both are nonzero, so the extension is a basis of
+\eqref{eq:6} for this field.
+
+Now $\zeta_{\mathbb Q(i)}(n)=\zeta(n)\beta(n)$. Euler's even zeta evaluation gives
+$\zeta(n)\sim_{\mathbb Q}\pi^n$ for even $n$, and $\beta(n)\sim_{\mathbb Q}\pi^n$ for odd $n$.
+For the latter identity, subtract the Hurwitz sums at $1/4$ and $3/4$. For odd $n\ge3$ this
+gives
+\[
+ 4^n\beta(n)=\sum_{m\in\mathbb Z}(m+1/4)^{-n}
+ =\left.\frac{(-1)^{n-1}}{(n-1)!}
+ \frac{d^{n-1}}{dz^{n-1}}\big(\pi\cot(\pi z)\big)\right|_{z=1/4}.
+\]
+Each differentiation contributes one power of $\pi$ and replaces the cotangent polynomial $P(X)$
+by $-(1+X^2)P'(X)$. Since $\cot(\pi/4)=1$ and $\beta(n)>0$, the remaining factor is a rational
+unit. For the class $x$ just constructed and the standard embedding
+$\sigma$, the two parity calculations give
+\[
+ \zeta_{\mathbb Q(i)}(n)\sim_{\mathbb Q}\pi^n\ell_{n,\sigma}(x).
+\]
+On the other hand \textup{[\src{KRS0}{KRS}, Corollary C]} applied to
+the inverse image of this basis gives the same expression multiplied
+by $\lambda'_n/2$, since the exponent is $n$ and $\sqrt{D_F}=2$.
+Cancellation gives $\lambda'_n\in\mathbb Q^\times$. This calculation
+fixes the potential real scalar even if the edge isomorphism of \textup{[\src{KRS0}{KRS}]} is
+not the particular identification~\eqref{eq:6}.
+
+Finally \textup{[\src{KRS0}{KRS}, (26), \S~7.4.1]}, with \textup{[\src{B74}{B74},
+\src{B74}{B77}, \src{BG}{BG}]}, gives in its three conventions
+\begin{equation}\label{eq:20}
+ \begin{aligned}
+ \sqrt{D_F}\,\zeta_F(n)
+ &\sim_{\mathbb Q}\pi^{n[F:\mathbb Q]-d}R^{\mathrm{ren}}_{F,n}\\
+ &\sim_{\mathbb Q}\pi^{n[F:\mathbb Q]}R^{\mathrm{orig}}_{F,n}\\
+ &\sim_{\mathbb Q}\pi^{n([F:\mathbb Q]-d)}R^Z_{F,n}.
+ \end{aligned}
+\end{equation}
+Here \textup{[\src{BG}{BG}, Definition 9.19 and Theorem 10.9]} uses the renormalized Borel map,
+twice Beilinson's regulator in that convention. The rational change of basis from any lattice
+basis to the chosen basis affects a determinant by a rational unit. Comparing Corollary C with
+\eqref{eq:20} proves~\eqref{eq:19}. This proves the covolume comparison required for
+\eqref{eq:1} and~\eqref{eq:4}. We do not assume a pointwise identification of the two maps from
+$K$-theory in \textup{[\src{DF}{Dup}, (34)]}.
+\end{proof}
+
+\begin{proposition}[Comparison with the Borel operator]\label{prop:borel}
+The vector of functionals $(\ell_{n,\sigma})_\sigma$ on $V_n$ is the
+Borel map in Zagier's convention precomposed with an invertible rational
+$G$-map.
+\end{proposition}
+\begin{proof}
+One can make the change of rational coordinates to the actual Borel map explicit. Let
+$\iota_n:V_n\to\ker(\delta_{\mathrm{MTM}})_n$ be~\eqref{eq:6} followed by the primitive
+identification above. Put
+\[
+ A_n=\iota_n^{-1}r_{\mathrm{MTM}}\operatorname{edge}_n:V_n\longrightarrow V_n .
+\]
+This is a rational automorphism by \textup{[\src{KRS0}{KRS}, Theorems 5.12 and 7.12, \S~7.4.3]}.
+It commutes with $G$ by naturality of the edge map, the correlator realization and~\eqref{eq:6}.
+In detail, an automorphism of $E$ acts entrywise on all general linear groups, preserving the
+rank filtration and hence the edge map. On correlators it applies the same automorphism to every
+marked point on both sides of the realization, and these generate. If $B^Z_{n,\sigma}$ denotes
+the actual Borel coordinate in Zagier's normalization, then
+\[
+ \lambda'_n \ell_{n,\sigma}(A_n y)
+   = p_{\mathbb R}^{\mathrm{KRS}}(\sigma\operatorname{edge}_n y)
+   = q_n B^Z_{n,\sigma}(y), \qquad q_n\in\mathbb Q^\times .
+\]
+For the last equality use \textup{[\src{KRS0}{KRS}, Proposition 7.10, Remark 7.11, Proposition
+7.15 and \S~7.4.3]}. The rank-filtration proviso of Proposition 7.10 holds on the image of every
+number field by Remark 7.11. The constant is the same for each embedding, since the comparison
+is made on that filtration step over $\mathbb C$ before restricting to each image. Use
+unweighted embedding coordinates throughout. By the preceding calibration $q_n/\lambda'_n$ is
+rational. Hence~\eqref{eq:21} below is exactly the vector of Borel coordinates after
+precomposition with the rational $G$-automorphism $(q_n/\lambda'_n)A_n^{-1}$. One can absorb
+this automorphism in the choice of the isomorphism from $W_n$ for the Borel map. Equivalently
+one can attach to a $K$-class $y$ the extension of class $(\lambda'_n/q_n)A_n y$ in~\eqref{eq:6}
+to recover $B^Z_{n,\sigma}(y)$ literally. All density and cyclicity statements are unchanged by
+this invertible rational transformation. In particular the comparison requires no assertion that
+$A_n=\mathrm{id}$.
+\end{proof}
+
+\subsection{Frobenius reciprocity and the image of the period orbit}\label{sec:projection}
+
+Fix $n$. In this subsection $s$ denotes the sign $s_n$. Put
+\[
+ e=(1+sc)/2\in\mathbb Q[G],\qquad W_n=\mathbb Q[G]e .
+\]
+Here $e^2=e$. For $c=1$ and $s=-1$ we have $e=0$ and $V_n=W_n=0$ by
+\eqref{eq:19} and the signature. There is no character of the trivial group taking 1 to $-1$.
+For $c=1$ and $s=1$ we have $e=1$ and $W_n$ is regular. For $c\ne1$,
+$W_n=\operatorname{Ind}_{\langle c\rangle}^G\varepsilon$ where $\varepsilon(c)=s$.
+Representatives $g$ for the orbits of right multiplication by $\langle c\rangle$ give the basis
+$ge$, as their supports are disjoint and $gce=sge$.
+
+Use the following explicit realization of $W_n$. A coefficient vector is a function
+$b:G\to\mathbb Q$ with $b(cg)=s b(g)$, represented by $\sum_g b(g)g^{-1}$. Its left action is
+$(h b)(g)=b(gh)$. The inverse in the group algebra is essential. Indeed multiplying on the left
+by $h$ sends $g^{-1}$ to $(gh^{-1})^{-1}$. The Borel operator in the normalization of
+\eqref{eq:19} is
+\begin{equation}\label{eq:21}
+ \mathcal R(x)(g)=\ell_n(gx),\qquad \ell_n=i^{1-n}L_n .
+\end{equation}
+Equation~\eqref{eq:18} gives the left parity condition, and $\mathcal R(hx)(g)=\mathcal
+R(x)(gh)$ gives equivariance. The nonzero determinant of~\eqref{eq:19} for $E$, with one
+coordinate per chosen embedding, shows that $\mathcal R:V_n\otimes\mathbb R\to W_n\otimes\mathbb
+R$ is an isomorphism. Thus $V_n\simeq W_n$ over $\mathbb Q$ as well. Indeed the space of
+intertwiners is the solution of rational linear equations, so its real points are obtained by
+extension of scalars. The determinant is a nonzero polynomial on this rational vector space and
+cannot vanish on all rational points over the infinite field $\mathbb Q$.
+
+Choose a rational $G$-isomorphism $j:W_n\to V_n$, set $\xi= j(e)$ and $R_n=\mathcal R j$. In the
+nonzero case $c\xi=s\xi$, the orbit spans $V_n$, and the only linear relations on the orbit are
+generated by $gc\xi=sg\xi$ (tautological for $c=1$). This follows from the displayed coset
+basis. Define the unscaled function by
+\[
+ f_n(g)=L_n(g\xi).
+\]
+It satisfies $f_n(cg)=s f_n(g)$ by~\eqref{eq:18} and $f_n(gc)=s f_n(g)$ by the choice of $\xi$.
+Equation~\eqref{eq:21} has $R_n(e)=i^{1-n}f_n$ in function coordinates. One could use $L_n$
+throughout instead, multiplying every block by the same algebraic scalar.
+
+\begin{lemma}[The two sign conditions]\label{lem:signs}
+Evaluation at $e$ identifies $\End_G(W_{n,\mathbb C})$ with the functions
+$f:G\to\mathbb C$ satisfying $f(cg)=sf(g)=f(gc)$. In particular its
+dimension is $\sum_{\rho}d_{\rho,n}^2$.
+\end{lemma}
+\begin{proof}
+For any complex $G$-module $V$, evaluation at the identity gives the explicit reciprocity map
+\[
+ \operatorname{Hom}_G(V,W_{n,\mathbb C})
+ \longrightarrow\{\lambda\in V^\vee:\lambda(cx)=s\lambda(x)\}.
+\]
+Its inverse is $\lambda\mapsto[x\mapsto(g\mapsto\lambda(gx))]$. The zero case satisfies the same
+formula. Alternatively a $G$-endomorphism of $W_{n,\mathbb C}$ is determined by its value on
+$e$. That value is precisely a function with both parity conditions. In fact $ce=se$ forces
+right parity on this function, and any such function $f$ defines the endomorphism $ae\mapsto af$
+since $ef=f$. This proves the vector-space identification with the bi-equivariant functions,
+without needing an assertion about the order of convolution.
+
+The multiplicity of $S_\rho$ in $W_{n,k_0}$ is $d_{\rho,n}$ by Frobenius reciprocity.
+Restriction of $S_\rho$ or its dual to the involution gives the same multiplicities, since the
+eigenvalues are $\pm1$. Hence
+\begin{equation}\label{eq:22}
+ \dim V_n=\sum_\rho(\dim S_\rho)d_{\rho,n},\qquad
+ \dim\End_G(W_{n,\mathbb C})=\sum_\rho d_{\rho,n}^2.
+\end{equation}
+For $c\ne1$ the first dimension is $|G|/2$. For the second, evaluation at 1 also gives $\dim
+V_n^{c=s}$. Equivalently each double coset $\langle c\rangle g\langle c\rangle$ contributes one
+parameter. A stabilizer poses no obstruction, since an equality $cg=gc$ imposes the same sign on
+both sides. Burnside counting gives $(|G|+|C_G(c)|)/4$ in this case.
+\end{proof}
+
+\begin{proposition}[Surjectivity of the left projection]\label{prop:projection}
+Use the fixed entries of the twisted comparisons to evaluate the linear
+expressions defining $R_n$. As the inverse comparison varies by left
+translation under $U(\mathbb C)$, their simultaneous image is
+\[
+ \prod_{n\in W}\End_G(W_{n,\mathbb C}).
+\]
+This holds for any complex conjugation $c$, including noncentral $c$.
+\end{proposition}
+\begin{proof}
+Under $u=(u_n)\in U(\mathbb C)$ left multiplication of the inverse comparison~\eqref{eq:14} gives
+\[
+ \begin{pmatrix}1&u_n(x)\\0&1\end{pmatrix}
+ \begin{pmatrix}1&-\alpha_n(x)\\0&T^n\end{pmatrix}
+ =
+ \begin{pmatrix}1&-\alpha_n(x)+T^nu_n(x)\\0&T^n\end{pmatrix}.
+\]
+Here $u_n(x)$ is the scalar in the fixed Betti Tate basis. The twist acts trivially on the
+unipotent. Thus $\alpha_n(x)$ is displaced by $t_n(x)=-T^n u_n(x)$. Since $T\ne0$, this change
+of variables gives every $t_n\in V_{n,\mathbb C}^\vee$, simultaneously for all $n$ by
+\eqref{eq:11}. On the combination of entries in~\eqref{eq:18}, the change in $f_n$ is
+\begin{equation}\label{eq:23}
+ (P_{\mathrm{left}}a)(g)=\tfrac12(a(g)+s a(cg)),\qquad a(g)=t_n(g\xi).
+\end{equation}
+The map $t_n\mapsto a$ is an isomorphism onto right-parity functions by the coset basis. Left
+multiplication by $c$ commutes with right multiplication by $c$. Therefore $P_{\mathrm{left}}$
+preserves right parity, has left parity in its image and is the identity on every function
+having both parities. This proves surjectivity onto the endomorphism space in~\eqref{eq:22}. The
+factor $i^{1-n}$ in~\eqref{eq:21} does not change that conclusion. When $c=1$ and $s=1$ the
+projection is the identity. For $c=1$ and $s=-1$ both spaces in~\eqref{eq:23} are zero. This
+proof uses~\eqref{eq:16} at the actual period point. The translates are evaluated by the
+algebraic linear combination~\eqref{eq:18}, never by applying a nonalgebraic real-part operation
+to moving coordinates.
+\end{proof}
+
+\begin{example}
+For $G=S_3$, $c=(12)$ and $g=(123)$ the cosets $g\langle c\rangle$
+and $cg\langle c\rangle$ differ. A function supported on the first with
+values $1,s$ at $g,gc$ has right parity and fails left parity. In either
+sign the three-dimensional space of right-parity functions projects onto
+a two-dimensional space, as predicted in Example~\ref{ex:s3}.
+\end{example}
+
+\subsection{Numerical genericity over \texorpdfstring{$B_0$}{the Tate field}}\label{sec:generic}
+
+\begin{proposition}[Simultaneous genericity]\label{prop:generic}
+Assume \textup{(H-P03)}. In any $k_0$-linear coordinate systems on
+$\End_G(W_{n,k_0})$, the coordinates of all the $R_n$ are jointly
+algebraically independent over $B_0=k_0(T)$.
+\end{proposition}
+\begin{proof}
+Take the simultaneous compatible system of \S~3.1 with the twists of \S~3.2 and both Tate lines
+$\mathbb Q(\pm1)$. On the added objects the action is the known tensor action, so its group is a
+graph over~\eqref{eq:11}. In Betti coordinates the group in~\eqref{eq:11} and this graph have
+rational equations. They agree over $\mathbb Q_2$ with the base change of the group of (H-P03),
+hence agree over $\mathbb Q$ by faithful scalar extension. In particular all the translations
+used in~\eqref{eq:23} belong to its complex points.
+
+Choose $k_0$-linear coordinates on each endomorphism space. They are linear functions of our
+selected entries at the actual point and along the translation orbit. If a nonzero polynomial
+over $k_0(T)$ in these coordinates vanishes, clear denominators with nonzero value at $T$.
+Substitute the linear functions and the entry $T$ of $P_{\mathbb Q(-1)}$ to get a polynomial
+over $k_0$ in the full inverse comparison matrix. By (H-P03) it vanishes along all the
+translations. These fix $T$ and fill the product of the endomorphism spaces by~\eqref{eq:23}. A
+polynomial on that product which vanishes everywhere has all coefficients zero, contradicting
+the choice of the polynomial after evaluating its coefficients at the fixed $T$. This proves
+joint genericity over $B_0$. Compare \textup{[\src{P06}{P06}, \S~5.1]} for the orbit argument
+with a general comparison torsor.
+\end{proof}
+
+\begin{example}[The untwisted inverse comparison]\label{ex:twist}
+Assume \textup{(H-P03)}. Linear extraction on the unaugmented inverse matrix can fail. Take
+$E=\mathbb Q$, $n=3$, and a nonzero class with the real lift of~\eqref{eq:16}. The space in
+\eqref{eq:22} is one-dimensional and $\alpha=L_3$ is transcendental over $k_0(T)$ by the
+preceding paragraph. In this case induction is the identity. The entries of~\eqref{eq:13} on the
+inverse side span only $1,T^{-3},-T^{-3}\alpha$ over $k_0$. An equality
+$\alpha=a+bT^{-3}-dT^{-3}\alpha$ with $a,b,d\in k_0$ would put $\alpha$ in $k_0(T)$, since
+$T^3+d\ne0$ by transcendence of $\pi$. Algebraic basis changes cannot enlarge this span. Thus
+the twist, or the alternative dual construction, is essential for this linear extraction.
+\end{example}
+
+\section{Determinants and relations over the Tate field}\label{sec:det}
+
+\subsection{Wedderburn blocks and subfield coordinates}\label{sec:blocks}
+
+Choose a decomposition over the algebraic numbers
+\[
+ W_{n,k_0}=\bigoplus_{\rho\in I_n} S_\rho\otimes A_{\rho,n},
+ \qquad A_{\rho,n}=\operatorname{Hom}_G(S_\rho,W_{n,k_0}).
+\]
+Over $\mathbb C$, Schur's lemma identifies
+\[
+ R_n=\bigoplus_\rho 1_{S_\rho}\otimes X_{\rho,n},\qquad
+ \End_G(W_{n,\mathbb C})\simeq
+          \prod_{\rho\in I_n}\mathrm{Mat}_{d_{\rho,n}}(\mathbb C).
+\]
+Every change of coordinates here is defined over $k_0$. By Proposition~\ref{prop:generic}, under
+\textup{(H-P03)} all the entries of all $X_{\rho,n}$ are jointly algebraically independent over
+$B_0$. For each positive block size let $\Delta_{\rho,n}=\det X_{\rho,n}$. The determinants
+exist without the hypothesis. To prove independence under it, observe that if a polynomial in
+these determinants vanished, substitution would give the zero polynomial in the entries. Setting
+each block to $\operatorname{diag}(z_{\rho,n},1,\ldots,1)$ would give the zero polynomial in the
+independent $z_{\rho,n}$, proving the assertion.
+
+\begin{remark}[Fields of definition]
+No rational splitting into absolutely irreducible factors is required. For a pair of nonreal
+characters the actual matrices can be complex conjugates in conjugate bases. Complex conjugation
+is not a polynomial operation on these coordinates. For a quaternionic constituent the
+multiplicities in rational modules already obey the Schur-index constraint. After scalar
+extension the entire commuting algebra is the displayed matrix product. Imposing additional
+self-duality or dividing $m_{i,\rho}$ by the Schur index would change the calculation. For
+instance the degree-two quaternionic constituent of the regular module of $Q_8$ occurs twice
+over $\mathbb C$.
+The two nontrivial linear characters of $A_4$ give a nonreal pair.
+The degree-three characters of $A_5$ give a real pair with character
+field $\mathbb Q(\sqrt5)$. A real character need not be rational.
+\end{remark}
+
+\begin{proposition}[The subfield determinant]\label{prop:subfield}
+For every subgroup $H\le G$, the determinant on $W_n^H$ is the product
+of block determinants with exponents $\dim S_\rho^H$. In the coordinates
+of $G/H$ this is a regulator determinant for $E^H$, up to rational bases.
+\end{proposition}
+\begin{proof}
+Taking $H$-invariants gives
+\begin{equation}\label{eq:24}
+ \det(R_n|W_n^H)=\prod_{\rho\in I_n}\Delta_{\rho,n}^{\dim S_\rho^H}.
+\end{equation}
+Indeed the invariant space of each summand is $S_\rho^H\otimes A_{\rho,n}$, so precisely $\dim
+S_\rho^H$ copies of the same block remain. This block and monomial argument follows
+\textup{[\src{P07}{P07}, Theorem 15.1, pp. 72--73]}.
+
+We verify the subfield coordinates for nonnormal $H$ as well. In~\eqref{eq:21}, $H$-invariance
+means constancy on $gH$, which indexes the embedding $\sigma_0g|_{E^H}$. The involution sends
+$gH$ to $cgH$. A fixed coset gives a real embedding with one coordinate for odd $n$ and a forced
+zero for even $n$. A two-element orbit gives one free coordinate for either sign. Reading off
+these coordinates gives a rational isomorphism $W_n^H\simeq\mathbb Q^{d_{E^H,n}}$. Thus
+\[
+ d_{E^H,n}=\sum_{\rho\in I_n} d_{\rho,n}\dim S_\rho^H
+          =\frac{[E^H:\mathbb Q]+s_n\chi_{E^H}(c)}2.
+\]
+Transport the inverse coordinate basis by $j$ and then by inverse restriction~\eqref{eq:7} to a
+rational basis of $V_n(E^H)$. Functoriality of the Hodge extension and~\eqref{eq:12} identify
+the entries of the resulting matrix with the entries in~\eqref{eq:19}. This fixes the basis
+factor in~\eqref{eq:24} and accounts for any orientation signs. Replacing a rational basis by
+lattice generators, multiplying a complex row by two, or replacing it by its conjugate changes
+the determinant by a rational unit. In particular $b_{i,n}$ in~\eqref{eq:4} can be taken as the
+signed ratio of the covolume to this determinant, rational in the stated convention by
+\eqref{eq:19}. In~\eqref{eq:1} take this $b_{i,n}$ times $D_{F_i}^{-1/2}$ and the nonzero
+rational comparison factor of~\eqref{eq:20}. Thus the displayed $a_{i,n}$ are independent of any
+transcendence assertion. We make no claim to an algorithm for their rational factors.
+\end{proof}
+
+\begin{remark}[The Klingen--Siegel check]
+For a totally real field of degree $h$ and even $n$, the determinant is 1. Formula~\eqref{eq:19}
+reads $\zeta_F(n)\in \pi^{nh}\sqrt{D_F}\,\mathbb Q^\times$, since $D_F^{-1/2}$ and $D_F^{1/2}$
+differ by a rational unit, in agreement with the Klingen--Siegel special-value theorem. This
+reasoning also handles a totally real subfield of a nonreal $E$. For $F=\mathbb Q$ and odd $n$
+the trivial constituent survives, just as it must for the odd Riemann values.
+\end{remark}
+
+\subsection{Toric ideals and the rank on cyclic subgroups}\label{sec:toric}
+
+\begin{lemma}[Monomial evaluation]\label{lem:toric}
+Let $z_1,\ldots,z_m$ be algebraically independent over $B$ and set
+$x_i=c_i z^{a_i}$ for $1\le i\le s$ with $c_i\in B^\times$, $a_i\in\mathbb Z^m$.
+Then $\trdeg_B B(x_i:i)$ equals the row rank of the matrix $A$ of the
+$a_i$. With $Y_i=X_i/c_i$ the evaluation ideal is
+\[
+ \ker(X_i\mapsto x_i)=
+ \langle Y^u-Y^v:A^{\mathsf t}(u-v)=0,\ u,v\in\mathbb Z_{\ge0}^{\,s}\rangle .
+\]
+\end{lemma}
+\begin{proof}
+Negative exponents are harmless on the torus. Laurent monomials with different exponents are
+linearly independent over $B$, as one sees by clearing one monomial denominator. Thus in a
+relation the coefficients in each fiber of $u\mapsto\sum_i u_i a_i$ sum to zero. Subtract one
+chosen monomial in that fiber from every other monomial in the fiber. The resulting differences
+generate the kernel, including relations with a constant. A rationally independent set of rows
+gives algebraically independent monomials by injectivity on their exponent tuples. Every
+remaining row has a positive multiple in their integral span, so its monomial is algebraic over
+their field. This proves the rank and ideal assertions. A lattice basis alone need not generate
+this polynomial ideal without saturation.
+\end{proof}
+
+\begin{proof}[Proof of Theorems A and C over the Tate field]
+The subfield calculation~\eqref{eq:24} and the normalization~\eqref{eq:19}
+give~\eqref{eq:1} and~\eqref{eq:4}. Apply Lemma~\ref{lem:toric} to the
+determinants, independent by Section~\ref{sec:blocks}. The rows for
+different weights have disjoint supports, so the exponent matrix is
+block diagonal. This gives~\eqref{eq:2}, \eqref{eq:3} and their regulator
+analogues. Dividing the expressions in~\eqref{eq:20}, with $d=d_{F,n}$, gives
+\[
+ R^{\mathrm{ren}}_{F,n}\sim_{\mathbb Q}\pi^{-(n-1)d}R^Z_{F,n},
+ \qquad R^{\mathrm{orig}}_{F,n}\sim_{\mathbb Q}\pi^{-nd}R^Z_{F,n}.
+\]
+In the joint ideal the two exponents at $(i,n)$ add after normalization,
+since both quantities use the same determinant. A zero row gives the
+equation $Y_{i,n}-1=0$.
+\end{proof}
+
+\begin{corollary}[The maximal rank at one weight]\label{cor:cyclic}
+For all subgroups, the rank at weight $n$ is the number of Galois orbits on $I_n$, already
+attained on cyclic subgroups.
+\end{corollary}
+\begin{proof}
+The active set is Galois-stable because $\chi_\rho(c)$ is an integer.
+Each $m_{H,\rho}=|H|^{-1}\sum_{h\in H}\chi_\rho(h)$ is an integer and hence constant on a
+Galois orbit. A dependence among the orbit columns on the cyclic subgroups gives a linear
+combination of orbit-averaged characters summing to zero on every cyclic subgroup. Each average
+is constant on its generators by cyclotomic conjugacy. Subtract the contributions of the proper
+subgroups' generator sets inductively, starting with the identity. The combination vanishes on
+each generator and hence on every element. Orthogonality of complex characters gives zero
+coefficients. This is the argument of \textup{[\src{P07}{P07}, Corollary 15.2]}.
+\end{proof}
+
+\subsection{Proof of Theorem B}\label{sec:brauer}
+
+\begin{proof}[Proof over the Tate field]
+Taking the products replaces the block diagonal exponent matrix by the horizontal concatenation
+$[M_{2a}\ M_{2b+1}]$. Since
+$d_{\rho,2a}+d_{\rho,2b+1}=\dim S_\rho$, every column occurs at least once. Repetitions preserve
+the kernel of the transpose. The entire matrix $M$ has rows the irreducible multiplicities of
+the transitive characters $\chi_i$ by Frobenius reciprocity. Character orthogonality identifies
+its row rank with the asserted dimension. When the fields are totally real, the compositum of
+their normal closures is totally real, so $c=1$ and the odd matrix by itself is the full matrix.
+
+An integral relation $\sum b_i\chi_i=0$ gives the exact meromorphic identity
+$\prod\zeta_{F_i}(s)^{b_i}=1$ by Artin formalism. To include the ramified primes explicitly, for
+a rational prime $p$ take a decomposition group $D$ and inertia $J$. On $\mathbb C[G/H]^J$ the
+orbit sums form a basis. Frobenius permutes those sums. Each $D$-orbit of cosets corresponds to
+one prime of $E^H$ above $p$. Its $J$-orbits form one cycle of length $[D:J(D\cap gHg^{-1})]$,
+the residue degree by the decomposition and inertia formulas. For that residue degree $f$, the
+determinant of $1-p^{-s}\mathrm{Frob}_p$ on the cycle is $1-p^{-fs}$. Thus
+\[
+ \det\!\left(1-p^{-s}\mathrm{Frob}_p\mid \mathbb C[G/H]^J\right)^{-1}
+ =\prod_{\mathfrak p\mid p\ \mathrm{in}\ E^H}
+  (1-p^{-f(\mathfrak p/p)s})^{-1}.
+\]
+Equality of direct sums for the positive and negative sides gives equality initially for $\Re
+s>1$, then by continuation. Evaluating at both integers proves that the scalar factors in every
+product binomial cancel. Indeed, the determinant monomials on both sides
+are identical and nonzero. Hence the products of their scalar factors
+agree as well. Lemma~\ref{lem:toric} now gives the unscaled ideal.
+For totally real fields evaluation at the odd integer alone gives the
+same cancellation.
+
+Conversely equality of two functions gives equal Dirichlet coefficients at unramified primes.
+The coefficient at $p$ counts the fixed cosets of Frobenius. Every conjugacy class occurs by
+Chebotarev, hence the characters agree, the Gassmann--Perlis criterion \textup{[\src{Pe}{Pe}]}.
+Both transitive characters contain the trivial representation exactly once. Proportionality
+therefore implies equality. Two distinct functions have rank two and yield algebraically
+independent products. For example, the $S_3$ relation of \S~1.4 reads $\zeta_E(s)\zeta_{\mathbb
+Q}(s)^2=\zeta_{E^{C_3}}(s)\zeta_{E^{C_2}}(s)^2$.
+\end{proof}
+
+\begin{remark}[Scalars in a single parity]
+In a single weight, relations supported on the inactive columns of a virtual permutation
+character can leave a nontrivial scalar. For instance the odd rows for an imaginary quadratic
+field and $\mathbb Q$ coincide after projection, although their zeta values at 3 differ by the
+quadratic $L$-factor (for $\mathbb Q(i)$ this is $\pi^3/32$). Thus full Brauer relations give
+exact identities, and parity-projected relations describe identities modulo $B^\times$.
+\end{remark}
+
+\subsection{Septic and octic fields with identical zeta functions}\label{sec:gassmann}
+
+We give two realizations of the rank-one alternative in Theorem~B.
+In each case the two stabilizers meet every conjugacy class in the same
+number of elements but are not conjugate. For subgroups of the same
+order the class-count assertion is equivalent to equality of permutation
+characters, by
+\[
+ \chi_{E^H}(g)=\frac{|C_G(g)|}{|H|}\,|g^G\cap H|.
+\]
+
+\begin{proposition}[The septic pair]\label{prop:septic}
+The fields generated by roots of
+\[
+ f=X^7-7X+3,\qquad h=X^7+14X^4-42X^2-21X+9
+\]
+are nonisomorphic and arithmetically equivalent. Their common normal
+closure has Galois group $\mathrm{GL}_3(\mathbb F_2)$.
+\end{proposition}
+\begin{proof}
+In $\mathrm{GL}_3(\mathbb F_2)$, point and plane stabilizers have index seven. The numbers of
+fixed points and fixed planes are $2^{\dim\ker(g-1)}-1$ and $2^{\dim\ker(g^{\mathsf t}-1)}-1$,
+equal for every $g$. The plane stabilizer fixes no nonzero vector, by its full $\mathrm{GL}_2$
+action on the plane and its translations on the complementary affine coset. It cannot be
+conjugate to a point stabilizer.
+
+Modulo $2,13,17$ the square-free factor degrees of $f$ are respectively $(7),(1,2,4),(1,3,3)$.
+Modulo 2 the polynomial is $X^7+X+1$. At the other primes the factorizations are
+\[
+\begin{aligned}
+ &(X-2)(X^2+X+2)(X^4+X^3+X^2+5X-4),\\
+ &(X-7)(X^3+3X^2+8X+1)(X^3+4X^2-5X+2).
+\end{aligned}
+\]
+Multiplying and testing all monic divisors up to half of each factor degree verifies these
+claims. The Galois group on the seven roots therefore contains elements of orders 7, 4 and 3 by
+the factorization theorem for Frobenius.
+
+For roots $x_i$ of $f$ form $R=\prod_{i<j<k}(X-x_i-x_j-x_k)$. The two small integer checks are
+$R\bmod h=0$ and $\gcd(\overline R,\overline{R'})=1$ in $\mathbb F_5[X]$. Here are full
+recurrences to reproduce them without approximating any roots. Put $p_0=7$, $p_1=\cdots=p_5=0$,
+$p_6=42$, $p_7=-21$, and $p_m=7p_{m-6}-3p_{m-7}$ thereafter by the root equation. For $1\le
+m\le35$ put
+\[
+ 6t_m=\sum_{a+b+c'=m}\binom{m}{a,b,c'}p_a p_b p_{c'}
+ -3\sum_{a=0}^m\binom ma 2^a p_a p_{m-a}+2\cdot3^m p_m .
+\]
+These are the power sums of unordered triples by inclusion-exclusion. Starting from $r_0=1$,
+compute $m r_m=-\sum_{j=1}^m r_{m-j}t_j$. Newton's identities give $R=\sum_{m=0}^{35}r_m
+X^{35-m}$. For direct division the quotient $R/h$, in descending coefficient order, is
+\[
+\begin{gathered}
+(1,0,0,-14,0,42,-63,897,-1176,588,-10668,14700,-51345,62538,\\
+-179421,293706,-487452,760116,-956137,1472415,-1497363,1674299,\\
+-1568784,1154832,-876624,-7056,110880,-4032,-3456).
+\end{gathered}
+\]
+Both checks are implemented in the function \texttt{septic} of the companion program.
+
+Thus $h$ selects a Galois-stable set of seven triples, a single orbit of a 7-cycle since no
+triple is fixed. Numbering the points modulo 7, the five translation orbits of triples are
+represented by $\{0,1,2\},\{0,2,4\},\{0,3,6\},\{0,1,3\},\{0,1,5\}$. The cyclic gaps distinguish
+the five orbits, and $5\cdot7=\binom73$ accounts for all triples. The first three
+representatives are arithmetic progressions. In each such orbit the pairs occurring twice form
+the 7-cycle with step equal to the progression difference. Its automorphism group has order 14,
+excluding the element of order 4. For either remaining orbit each nonzero difference occurs once
+among the ordered distinct entries of the representative. Every pair belongs to a unique line.
+
+This is the Fano plane. Indeed choose three noncollinear points as a basis, label the third
+points on their pair lines by the corresponding pair sums and the seventh point by the triple
+sum. The three lines through the seventh point must join each basis point to the opposite pair
+sum, by uniqueness of pairs, leaving the three pair sums on the last line. Thus lines are
+exactly the nonzero triples summing to zero in $\mathbb F_2^3$. The incidence automorphisms are
+precisely the linear bijections, by this addition rule.
+
+The Galois group now has order dividing 168 and divisible by 84. There is no index-two subgroup
+of $\mathrm{GL}_3(\mathbb F_2)$. Elementary transvections generate by row reduction and each
+$1+E_{ij}$ is the commutator of $1+E_{ik}$ and $1+E_{kj}$ with three distinct indices, so every
+abelian quotient is trivial. Hence the group has order 168. Its transitive action on the seven
+lines proves irreducibility of $h$, and distinct triple sums identify a root stabilizer of $h$
+with the plane stabilizer. The two actions are faithful. Hence each polynomial has the whole
+field as its splitting field. Any isomorphism of the root fields would extend to this normal
+closure and conjugate the two stabilizers.
+\end{proof}
+
+\begin{proposition}[The octic pair]\label{prop:octic}
+The fields $\mathbb Q(\sqrt[8]{3})$ and $\mathbb Q(\sqrt[8]{48})$, with
+positive real roots, are nonisomorphic and arithmetically equivalent.
+\end{proposition}
+\begin{proof}
+In the affine group of $\mathbb Z/8$, write $(a,b):x\mapsto ax+b$.
+The two subgroups consist respectively of $(a,0)$ and $(a,\delta(a))$
+for $a=1,3,5,7$, with $\delta(3)=\delta(5)=4$ and the other two values zero.
+The map $\delta$ is a cocycle since odd units fix $4$ and the kernel of the additive character is $\{1,7\}$.
+For every $a$, $\delta(a)\in(1-a)\mathbb Z/8$, so the matching elements are conjugate by
+translations. There is no common fixed point of the second subgroup, since $7x=x$ forces $x=0,4$
+and neither satisfies $3x+4=x$. The groups are nonconjugate.
+
+Take $E=\mathbb Q(\sqrt[8]{3},\zeta_8)$ with positive real root. Eisenstein at a prime over 3 in
+the cyclotomic field gives degree eight over it, hence the full affine group. An automorphism
+sends $\zeta_8\mapsto\zeta_8^a$ and $\sqrt[8]{3}\mapsto\zeta_8^b\sqrt[8]{3}$. The subgroups fix
+respectively that root and its product with $\sqrt2=\zeta_8+\zeta_8^{-1}$, giving the
+degree-eight fields of radicands 3 and 48. Their stabilizers are exactly the two subgroups,
+since a translation fixing either generator is trivial and both stabilizers already project onto
+the unit group. Equality of their permutation characters follows from the class counts, and
+nonconjugacy excludes a field isomorphism.
+\end{proof}
+
+In either Galois realization nonconjugate subgroups give nonisomorphic fields because any
+isomorphism extends to the normal overfield. The product rank of each pair is one. These are
+classical examples \textup{[\src{Pe}{Pe}, \src{Pe}{BdS}]}. No inverse Galois claim for arbitrary
+finite groups is needed.
+
+\section{Enlarging the coefficient field}\label{sec:coeff}
+
+We prove relative genericity, which will extend Sections~3.5 and~4 to $\mathcal F_1$. The
+relevant subgroup must fix every coefficient in a proposed relation. Merely counting the
+dimensions of two projected groups would leave open the possibility that the projections share a
+quotient.
+
+\subsection{Geometric realization of the coefficient data}\label{sec:curves}
+
+\begin{lemma}[Finite coefficient data]\label{lem:coeff}
+Every finite subset of $\fieldone$ is contained in the field generated
+over $k_0$ by the comparison entries of a finite sum of relative curve
+systems and the Tate line $\mathbb Q(-1)$. We may arrange that the
+homological dual of this sum is realized by a finite sum of $1$-motives.
+\end{lemma}
+\begin{proof}
+Each putative relation uses finitely many periods and rational operations. By
+\textup{[\src{HW}{HW}, Propositions 12.5, 12.10, Lemma 12.9]} the coefficient field involved
+lies in the field of the comparisons of finitely many $H^1(C,D)$ for smooth curves and finite
+reduced sets of points, with algebraic constants. Here the statements about periods suffice,
+since matrices may be inverted in the generated field. To recall the reduction, normalize the
+curve and add the inverse images of the singular points to its marked set. Relative degree one
+for the enlarged set maps onto that for the original set by the exact sequence of the triple.
+Normalization is an isomorphism off the enlarged set and induces the same relative cohomology
+there by excision or proper descent. Finite point data add algebraic periods. Take components
+separately. After a finite field extension all curves, points, chosen embeddings and the
+required maps may be treated at one number field point, using conjugate models for other
+embeddings. Include $\mathbb Q(-1)$ among the coefficient systems. Denote the resulting sum by
+$P^\vee$.
+
+For the proof under (H-P05) we describe the homological $1$-motive explicitly. For a connected smooth curve,
+with generalized Jacobian $J_C$ of its smooth completion with reduced modulus at the missing
+points, use
+\[
+ [\mathbb Z[D]^0\longrightarrow J_C],\quad [y]-[x]\longmapsto [y-x].
+\]
+Here $\mathbb Z[D]^0$ is the kernel of the degree map and $u$ denotes
+the indicated homomorphism. With $D$ empty the lattice is zero.
+The Abel map based at $x$ (an auxiliary point if necessary)
+identifies absolute first homology with that of $J_C$ and respects Betti and de Rham comparison
+\textup{[\src{HW}{HW}, Theorem 4.23 and Proposition C.2]}. For relative homology the sequence
+has quotient $\mathbb Z[D]^0$. A path to $y$ lifts to the universal cover of $J_C$ with endpoint
+a logarithm of $[y-x]$. This is the pullback description of the Betti realization.
+
+Modulo $2^a$ lift instead through $[2^a]:J_C\to J_C$ starting at zero. Its endpoint is a
+division point of $[y-x]$. The map on absolute cycles modulo $2^a$ identifies them with
+$J_C[2^a]$ by the uniformization and finite \'etale comparison. On the quotient it is the
+identity on $\mathbb Z[D]^0/2^a$. More explicitly, put $\Lambda=\mathbb Z[D]^0$ and
+\[
+ T_a=\frac{\{(l,Q)\in\Lambda\times J_C(\overline{\mathbb Q}):2^aQ=u(l)\}}
+              {\{(2^al',u(l')):l'\in\Lambda\}} .
+\]
+The lift gives a map from the relative homology sequence modulo $2^a$ to
+\[
+ 0\longrightarrow J_C[2^a]\longrightarrow T_a
+   \longrightarrow\Lambda/2^a\Lambda\longrightarrow0 .
+\]
+Adding an absolute cycle changes the endpoint by its torsion point,
+and changing the representative of the divisor by $2^al'$ gives the
+displayed equivalence. This description by the
+finite \'etale path-lifting functor is Galois-equivariant and compatible in $a$. It gives an
+isomorphism by the two exact sequences. The usual Abel map comparison of Hodge structures is
+Deligne's homological description \textup{[\src{Del}{Del}, \S~10]}. Thus the arithmetic action
+is dual to the 1-motive action in the same Betti coordinates. The argument works with repeated
+images in the Jacobian, since the marked points remain separately labeled. All systems to which
+we apply (H-P03) here are the original curve pairs and Tate lines.
+\end{proof}
+
+\subsection{Separation by a weight cocharacter under (H-P05)}\label{sec:cochar}
+
+Let $A=U\rtimes\mathbb G_m$ from~\eqref{eq:11}, let $D_1$ be the connected dyadic group on the
+coefficient data and let $J\subset A_{\mathbb Q_2}\times D_1$ be the connected joint group after
+passage to a finite extension making the closure connected. Each projection is onto, since the
+algebraic image of a group homomorphism is closed and finite extension preserves the identity
+component. Write $\mathfrak j,\mathfrak a,\mathfrak d_1$ for their Lie algebras over
+$\overline{\mathbb Q}_2$. They project surjectively in characteristic zero. Put
+\[
+ N=\{v\in\mathfrak a:(v,0)\in\mathfrak j\}.
+\]
+This is an ideal stable under $J$ acting on $\mathfrak a$. Projection and passage to the
+quotient give a surjective $J$-module map $\mathfrak d_1\to\mathfrak a/N$, sending $w$ to the
+class of any $v$ lifting it. The choice is immaterial by definition of $N$. The shared Tate line
+forces $N\subseteq\Lie U$.
+
+\begin{lemma}[Separation criterion]\label{lem:sep}
+Suppose $j\in J(\overline{\mathbb Q}_2)$ acts on $\mathbb Q_2(1)$ by $t$.
+If no $t^n$, $n\in W$, is an eigenvalue on $\mathfrak d_1$ under
+conjugation, then $N=\Lie U$ over $\overline{\mathbb Q}_2$ and
+$U_{\mathbb Q_2}\times1\subset J$.
+\end{lemma}
+\begin{proof}
+The action on $\Lie U_n$ is scalar multiplication by $t^n$, because
+$U$ is abelian. Any nonzero image of $\Lie U_n$ in $\mathfrak a/N$
+would give an eigenvalue there, hence on $\mathfrak d_1$ by the
+surjection above. Thus $\Lie U\subseteq N$. The reverse inclusion
+was forced by the common Tate line. The intersection of $J$ with
+$U\times1$ is a closed subgroup of a vector group in characteristic
+zero. It has the full Lie algebra, so equals that vector group. Faithful
+scalar extension detects this inclusion over $\mathbb Q_2$.
+\end{proof}
+
+\begin{proposition}[The weight cocharacter argument]\label{prop:cochar}
+Under \textup{(H-P05)} the joint group contains $U_{\mathbb Q_2}\times1$.
+\end{proposition}
+\begin{proof}
+By (H-P05) at 2 we may use the Mumford--Tate group of $P$ on the dual representation. The weight
+cocharacter on the associated graded lifts over an algebraic closure by a Levi splitting of the
+weight filtration group. More explicitly, the group on the associated graded is the
+Mumford--Tate group of the graded object by the tensor-subcategory quotient. It is reductive
+since the graded pieces are polarizable pure structures. The kernel acts trivially on the graded
+and is unipotent. The weight homotheties on the pure pieces belong to that graded group by the
+defining Hodge homomorphism. A Levi subgroup supplies the lift. On $P$ the weights are $0,-1,-2$
+and on $P^\vee$ they are $0,1,2$. Hence conjugation on $\mathfrak d_1\subseteq\End(P^\vee)$ has
+weights only in $[-2,2]$.
+
+Choose a lift to $J$ of the value of that cocharacter at 2. Its Tate action on $\mathbb Q(1)$ is
+$2^{-2}$. On $\Lie U_n$ conjugation is multiplication by $2^{-2n}$, independently of the
+unipotent component since $U$ is abelian. These eigenvalues for $n\ge2$ are absent on $\mathfrak
+d_1$, hence also on its quotient $\mathfrak a/N$. Lemma~\ref{lem:sep} gives the
+desired inclusion. Under (H-P03), the identical inclusion over $\mathbb C$ follows by
+faithful descent of the rationally defined translation subgroup. This argument needs
+a product of translation directions in the kernel of the second projection. The full groups share the Tate torus, so the joint group is generally a proper subgroup of their direct product.
+\end{proof}
+
+Under these two hypotheses, repeat Section~\ref{sec:generic}, clearing
+denominators also in the chosen coefficient entries,
+all of which remain fixed on $U\times1$. The same polynomial argument proves genericity over the
+corresponding field. Taking the union over finite lists proves A, B and C over $\mathcal F_1$.
+
+\subsection{Unconditional separation by a good Frobenius}\label{sec:frob}
+
+\begin{proposition}[Frobenius separation]\label{prop:frob}
+For the coefficient systems of Lemma~\ref{lem:coeff} and any finite
+set of Tate indices $n\ge2$, one has $U_{\mathbb Q_2}\times1\subset J$.
+This inclusion requires neither period hypothesis.
+\end{proposition}
+\begin{proof}
+In the joint group above take the image of a lift of arithmetic Frobenius at a common good
+finite place away from 2 with residue cardinality $q$. Such a place exists by spreading out the
+finitely many curves, their smooth compactifications and marked and boundary points over an open
+of the ring of integers. Enlarge the number field beforehand so the joint closure is connected.
+Write $\bar C$ for the smooth completion and $S=\bar C\setminus C$.
+With geometric $\mathbb Q_2$-cohomology understood, the relevant exact
+sequences are
+\[
+ \begin{aligned}
+ H^0(C)&\longrightarrow H^0(D)\longrightarrow H^1(C,D)
+                  \longrightarrow H^1(C)\longrightarrow0,\\
+ 0&\longrightarrow H^1(\bar C)\longrightarrow H^1(C)
+                  \longrightarrow H^0(S)(-1)\longrightarrow H^2(\bar C).
+ \end{aligned}
+\]
+The quotient contributed by $H^0(D)$ has Frobenius eigenvalues of
+modulus one. Smooth proper base change and the Weil theorem for curves
+give inverse Weil eigenvalues of modulus $q^{-1/2}$ on $H^1(\bar C)$.
+The remaining subquotient lies in a permutation representation twisted by
+$-1$ and has eigenvalues of modulus $q^{-1}$. Some of these pieces can be
+zero. The added line
+$\mathbb Q(-1)$ has the same last modulus. These statements use arithmetic Frobenius with
+$\chi_2(\mathrm{Frob})=q$. On endomorphisms the eigenvalues are ratios
+of two eigenvalues on the coefficient space, by triangularization over
+$\overline{\mathbb Q}_2$. Thus their complex moduli, and in particular
+those on $\mathfrak d_1$, lie in $[q^{-1},q]$. This requires no
+semisimplicity of the mixed action.
+
+The eigenvalue on $\Lie U_n$ is $q^n>q$ for $n\ge2$. Lemma~\ref{lem:sep} proves $N=\Lie U$.
+There is no need for the extension representations themselves to have good reduction at the
+chosen place, since a lift acts on their translation group through its cyclotomic character
+alone.
+\end{proof}
+
+\begin{corollary}[Relative genericity]\label{cor:relative}
+Under \textup{(H-P03)} alone, with the external inputs of
+Section~\ref{sec:orbit}, the coordinates of all the $R_n$ are jointly
+algebraically independent over $\fieldone$. Theorems~A--C hold over this
+field.
+\end{corollary}
+\begin{proof}
+Fix one proposed relation and use Lemma~\ref{lem:coeff} for its
+coefficients. Take the direct sum of the curve data with the compatible
+system of Section~\ref{sec:generic}. The first system contains the common
+Tate coordinate. On the second, the twists and dual Tate line define a
+graph over $A$. The translation subgroup acting trivially on the first
+system has rational equations in these Betti bases.
+By Proposition~\ref{prop:frob} and the rationality assertion of
+\textup{(H-P03)}, the inclusion of this subgroup in the joint group
+descends from $\mathbb Q_2$ to $\mathbb Q$, hence holds over $\mathbb C$.
+Clear coefficient denominators with nonzero value at the comparison
+point. Along the resulting orbit every coefficient stays fixed and
+Proposition~\ref{prop:projection} varies the operators over the full
+product. As in Proposition~\ref{prop:generic}, the proposed polynomial is
+zero. This works for every finite list, so Section~\ref{sec:det} applies
+over $\fieldone$. The same argument supplies the coefficient field used
+below for Theorem~D.
+\end{proof}
+
+\section{Arithmetic hyperbolic volumes and the defining tower}\label{sec:volumes}
+
+\subsection{Archimedean and finite factors}\label{sec:haar}
+
+Use \textup{[\src{BE}{BE}, \S\S~2.1--2.7, Proposition 2.5, equations (1)--(4)]}. Passing to the
+orientation cover, to the spin cover and to a commensurable principal arithmetic lattice changes
+a covolume by a rational factor. Indeed the common finite-index subgroup multiplies volume by
+each index, and a finite central kernel changes Haar covolume by its order with compatible
+measures. The admissible simply connected group has absolute type $D_r$ (including $D_3=A_3$),
+one real factor $\mathrm{Spin}(2r-1,1)$ and the other real factors compact. The field $k$ is
+totally real. Put $d=[k:\mathbb Q]$.
+
+The discriminant of the split form in $2r$ variables has sign $(-1)^r$. At the distinguished
+place the signature form has negative determinant. At compact places its determinant is positive. Thus
+for odd $r$ the distinguished real group is inner and every compact one outer, and for even $r$
+these roles reverse. For a non-trialitarian outer group the quadratic innerizing field splits at
+the inner real places and becomes complex at the outer ones. Hence
+\begin{equation}\label{eq:25}
+ (r_1(\ell),r_2(\ell))=
+ \begin{cases}(2,d-1)& r\text{ odd},\\(2d-2,1)& r\text{ even}.\end{cases}
+\end{equation}
+A globally inner group requires $r$ odd and $d=1$. An outer group is still possible in that
+situation. In dimension seven the two excluded trialitarian actions have a cubic auxiliary field
+in \textup{[\src{BE}{BE}, \S~2.4]}. The quadratic computation below does not apply to them.
+
+\begin{proposition}[Volume normalization]\label{prop:volume}
+For a manifold in Theorem~D, the volume up to an algebraic factor is
+$\prod_{\rho\in I_r}\Delta_{\rho,r}^{b_{M,\rho}}$.
+In particular there is no residual power of $\pi$.
+\end{proposition}
+\begin{proof}
+Write
+\[
+ C(r)=\frac{(r-1)!}{(2\pi)^r}
+      \prod_{j=1}^{r-1}\frac{(2j-1)!}{(2\pi)^{2j}}.
+\]
+In \textup{[\src{BE}{BE}, (2)]} the discriminants have rational exponents and contribute
+algebraic factors. The local modifications in \textup{[\src{BE}{BE}, (3)]} are products of
+powers of residue sizes and finite group orders, again algebraic. To see the unramified factors explicitly, write $q_v$ for the residue
+cardinality and let $M_v$ be the reductive quotient at a hyperspecial
+place. In the split and unramified nonsplit cases, respectively,
+\[
+ \#M_v(\mathbb F_{q_v})=
+ q_v^{r(r-1)}(q_v^r\mp1)\prod_{j=1}^{r-1}(q_v^{2j}-1).
+\]
+Dividing $q_v^{2r^2-r}$ by this order gives the corresponding Euler
+factor. At a ramified quadratic place the good quotient of
+type $B_{r-1}$ gives only the even factors. Thus the last Euler factor
+of \textup{[\src{BE}{BE}, (4)]} is $(1-\eta_v q_v^{-r})^{-1}$ with $\eta_v=1,-1,0$
+according as the quadratic extension splits, is inert or is ramified. For the globally inner
+group the character is trivial and the factor is always the split one outside the finite
+correction set, as also seen in \textup{[\src{BE}{BE}, \S~3, the formulas for $\Lambda_1$]}. The
+measure identity \textup{[\src{BE}{BE}, (1)]} supplies $4\pi^r/(r-1)!$ to convert its Haar
+measure to curvature $-1$ volume. Consequently
+\begin{equation}\label{eq:26}
+ \operatorname{vol} M\sim_{k_0}
+ \pi^r C(r)^d\prod_{j=1}^{r-1}\zeta_k(2j)\cdot
+ \begin{cases}\zeta_\ell(r)/\zeta_k(r)&\text{outer},\\
+               \zeta_{\mathbb Q}(r)&\text{inner}.
+ \end{cases}
+\end{equation}
+The inner factor is essential. Substituting $\ell=k$ into the outer quotient would incorrectly give 1.
+
+The exponents of $\pi$ through the even zeta product are $r,-r^2d,dr(r-1)$, since $\sum
+2j=r(r-1)$ and $k$ is totally real. They sum to $r(1-d)$. For odd $r$ in the outer case
+$d_{\ell,r}=d+1$ and $d_{k,r}=d$, so the last exponent in~\eqref{eq:1} contributes
+$r(2d-d-1)-r(d-d)=r(d-1)$. For even $r$ these two ranks are 1 and 0, giving $r(2d-1)-rd=r(d-1)$.
+For inner groups $d=1$ and the remaining odd zeta has exponent zero. Thus the total exponent in
+all cases is
+\[
+ \underbrace{r}_{\text{curvature}}
+ -\underbrace{r^2d}_{\text{archimedean}}
+ +\underbrace{dr(r-1)}_{\text{even values}}
+ +\underbrace{r(d-1)}_{\text{last factor}}=0.
+\]
+Substituting the factorization~\eqref{eq:1}, which is independent of the orbit bound, gives
+\[
+ \operatorname{vol} M\sim_{k_0}
+       \prod_{\rho\in I_r}\Delta_{\rho,r}^{b_{M,\rho}}.
+\]
+For a fixed dimension only the blocks of index $r$ remain.
+\end{proof}
+
+\subsection{Recovery of the tower}\label{sec:tower}
+
+\begin{proposition}[The distinguished eigenline]\label{prop:tower}
+The character $\psi_M$ is absolutely irreducible and its $s_r$-eigenspace
+for $c$ has dimension one. At fixed $r$ its isomorphism class determines
+whether the form is inner and, in the outer case, determines the tower up
+to isomorphism.
+\end{proposition}
+\begin{proof}
+For an outer form set $K=\Gal(E/k)$ and $H=\Gal(E/\ell)$. The character difference is the
+character of $\operatorname{Ind}_K^G\eta$, where $\eta$ is the nontrivial character of $K/H$.
+Indeed the permutation representation of $K/H$ is $1\oplus\eta$ and induction is transitive. Its
+$d$ distinguished coordinate lines are indexed by $G/K$ and permuted transitively, with signs.
+Since $k$ is totally real, $c$ fixes all the cosets $gK$. Its sign on the line $gK$ is
+$\eta(g^{-1}cg)$, positive exactly at the split places of $\ell/k$. By~\eqref{eq:25} precisely
+one coordinate line has sign $s_r$. All other coordinates have the opposite sign. This includes
+$d=1$.
+
+Let a nonzero invariant subspace contain a vector with nonzero coefficient on some coordinate.
+Translate it so this coefficient lies on the distinguished line. Applying $(1+s_rc)/2$ gives a
+nonzero vector of the line in the subspace. Translates span the whole module. This proves
+absolute irreducibility and $d_{\psi_M,r}=1$. In particular the unprojected outer character
+has only this single constituent. In the inner case the trivial representation has the asserted
+property for odd $r$.
+
+An isomorphism of outer representations must preserve the unique $s_r$-line for the fixed $c$.
+Its setwise stabilizer is a conjugate of $K$ and its pointwise stabilizer the same conjugate of
+$H$. Thus equality of the characters recovers the pair up to simultaneous conjugation.
+Conversely an isomorphism of towers extends to the common normal overfield and conjugates the
+pairs, giving equal characters. No outer character is trivial since its restriction to the
+stabilizer on the line is nontrivial.
+\end{proof}
+
+\begin{proof}[Proof of Theorem D]
+Proposition~\ref{prop:volume} and Lemma~\ref{lem:toric} give~\eqref{eq:5} over
+both fields by Propositions~\ref{prop:generic} and~\ref{prop:subfield}
+and Corollary~\ref{cor:relative}. Proposition~\ref{prop:tower} makes each
+row a single unit vector. Rows for different dimensions lie in disjoint
+blocks, and distinct towers in one dimension select different columns.
+Equal field data within a dimension already give algebraically proportional volumes by
+\eqref{eq:26}. No transcendence hypothesis is needed for that direction. More explicitly, for
+each dimension and tower class choose a representative $M_0$. The volume ideal is generated by
+$X_M-(\operatorname{vol}M/\operatorname{vol}M_0)X_{M_0}$ for the other members of its class.
+Indeed eliminating these variables leaves a polynomial ring in the independent representatives.
+\end{proof}
+
+\subsection{Examples in dimensions five, seven and nine}\label{sec:families}
+
+Let $\alpha=2^{1/4}>0$ and take the splitting field $\mathbb Q(\alpha,i)$, with
+$u(\alpha)=i\alpha,\ u(i)=i$, and complex conjugation $c$. This is the dihedral group of order
+eight by Eisenstein, reality of $\mathbb Q(\alpha)$ and $cuc=u^{-1}$. For the quadratic form
+\[
+ x_1^2+\cdots+x_{2r-1}^2-a x_{2r}^2
+\]
+take $a$ positive at the distinguished real place and negative at all others. Its signed
+discriminant is $(-1)^{r+1}a$. A square discriminant gives the inner case. Otherwise adjoining
+its square root gives the quadratic innerizing field. These forms give admissible groups by
+\textup{[\src{BE}{BE}, \S~3.1]}. Arithmetic lattices exist by the arithmetic lattice theorem,
+and torsion-free finite-index subgroups by Selberg's lemma provide manifold examples. They are
+of quadratic form type, so none is trialitarian.
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Dimension & Defining pair $(k,a)$ & Type or innerizing field $\ell$\\
+\midrule
+$5,9$ & $(\mathbb Q,1)$ & Inner\\
+$5,9$ & $(\mathbb Q,2)$ & $\mathbb Q(\sqrt2)$\\
+$5,9$ & $(\mathbb Q(\sqrt2),\sqrt2)$ & $\mathbb Q(\alpha)$\\
+\addlinespace
+$7$ & $(\mathbb Q,1)$ & $\mathbb Q(i)$\\
+$7$ & $(\mathbb Q,2)$ & $\mathbb Q(\sqrt{-2})$\\
+$7$ & $(\mathbb Q(\sqrt2),\sqrt2)$ & $\mathbb Q(i\alpha)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Over $\mathbb Q$ the two different quadratic extensions in dimension seven have different square
+classes. In each dimension the last tower is distinguished by the degree of its base. Thus the
+three rows in each dimension have rank three by \S~6.2. Repeating the last tower, for instance
+by taking a finite cover, leaves rank three. The total rank is nine. In particular the identical
+tower lists for dimensions five and nine do not identify period coordinates between weights.
+Even the quartic fields in the last towers for five and seven dimensions are conjugate by $u$,
+which sends $\sqrt2$ to $-\sqrt2$. The distinguished lines there belong to opposite eigenspaces
+at different weights.
+
+\section{Scope and antecedents}\label{sec:scope}
+
+\paragraph{Weight one and functions of a variable.}
+In \textup{[\src{P07}{P07}, Theorem 15.1, pp. 72--73]} the generic endomorphism comes from
+$p$-adic logarithms of $p$-units with one \emph{common} equivariant section. Its determinants
+already give the multiplicity vectors, the rank formula and the binomial ideal. The
+separate-section discussion there has a weaker conclusion. \textup{[\src{P07}{P07}, Corollary
+15.2, pp. 74--75]} compares the common-section determinants with products of Artin functions.
+For completely split $p$ these functions are $\zeta_{E^H}(s)/\zeta_{\mathbb Q}(s)$ and the
+corollary already detects arithmetic equivalence. Page 75, equation (15.2), also gives the
+archimedean unit analogue, using the augmentation representation and the nontrivial constituents
+with $c$-fixed vectors. Pages 75--76 discuss ordinary regulators and residues at one, including
+\textup{[\src{Cr}{Cr}, Theorem 5.3]} and \textup{[\src{Cr}{IK}, Theorems 1.1--1.2]}.
+Sections~4.1--4.3 adapt those arguments. Specializing a polynomially independent family of
+functions at one or two integers need not preserve independence. Here~\eqref{eq:23} proves
+genericity for the specialized higher extension coordinates, with the trivial column present at
+odd weights and the negative parity space present at even weights. There is no assertion here at
+$n=1$.
+
+\paragraph{Abelian fields.}
+The
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MixedTate/Dirichlet/Index.lean}{index}
+in the OpenAI collection ranges over primitive characters of
+positive modulus, including conductor one, and $n\ge2$ with $\chi(-1)=(-1)^{n-1}$. The
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MixedTate/Dirichlet/Over.lean}{predicate}
+gives independence over $\mathcal F_1$ and a stronger coefficient field adjoining multiple zeta
+values for the nontrivial subfamily. See
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Proofs/CommonPeriodFields.lean#L413-L416}{the
+assembled statement}. In an abelian extension the Artin factors are primitive Dirichlet
+functions. For the opposite, critical parity the Fourier expansion of the Bernoulli polynomial
+$B_n$ at the rational points of the conductor, summed against the conjugate character, gives an
+algebraic multiple of $\pi^n$ by the Gauss sum formula. The Euler product gives nonvanishing.
+Thus the abelian value case already follows from those statements and \S~4.2. The odd rational
+zeta subfamily is also the subject of \textup{[\src{P06}{P06}]}. We make no claim to these
+subcases as new results, or to independence of individual nonabelian Artin values. Splitting a
+product in~\eqref{eq:24} into individual arithmetic $L$-values would require additional input.
+
+The same collection contains a
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/MixedTate/Joint/Spec.lean}{joint
+comparison specification} using the common Kummer part and
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/OAI/NumberTheory/Transcendence/Proofs/JointPeriods.lean#L492-L495}{its
+assembly}. Section 5 treats the smaller quotient needed here. The repository's
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/lean/docs/382.md#L24}{scope
+note} expressly excludes the general period monodromy theorem and the abelian Mumford--Tate
+assertion from the scope of the formal comparison results. We use neither a formal certificate
+for \S~1.1 nor any formal assertion as a proof of A--D.
+
+\paragraph{Mixed Tate extensions over number fields.}
+Goel \textup{[\src{Go}{Go}, Theorems 1.1--1.2 and Corollary 1.3]} treats mixed Tate
+periods over arbitrary number fields using the orbit bound and the
+results of Kupers, Rudenko and Sierra, and \textup{[\src{Go}{Go}, \S~1.2]}
+explicitly proposes the $\zeta_F(2)\zeta_F(3)$ arithmetic-equivalence
+recognition problem and Dedekind zeta relation ideals as future work. In particular, his corollary
+gives joint independence over $B_0$ of the unprojected extension
+coordinates of classes independent in each Tate index, including
+index one. For $n\ge2$ this also gives another route to
+Proposition~\ref{prop:generic}. Choose the rational lifts of
+Section~\ref{sec:conjs}. The linear map from the resulting $\alpha_n$
+to the operator coordinates has full row rank by
+Proposition~\ref{prop:projection}, and its rows extend to a basis of
+linear forms over $k_0$. An invertible linear change preserves
+independence. Our direct treatment of the translation group is also
+used to fix all the coefficients in Section~\ref{sec:frob}.
+
+\paragraph{Polylogarithms and regulators.}
+\textup{[\src{KRS0}{KRS}, Theorem A, Corollaries B and C, (26)]} supplies the motivic
+identification, framed generation, primitive dimensions and the special-value determinant,
+including the normalization problem addressed in \S~3.3. These inputs do not assert numerical
+algebraic independence of that determinant. Xuyang Peng \textup{[\src{XP1}{XP1}, Lemmas 2.2--2.3, 5.1, 6.1
+and Theorem 1.3]} gives the suspension, number-field extension detection, orbit and conjugation
+arguments in closely related form and treats the ideal for single-valued \emph{classical}
+polylogarithms across weights over a logarithm field. In particular the dilogarithmic case
+overlaps substantially. We use the entire primitive space, allowing multiple polylogarithms. No
+reduction to classical polylogarithms in arbitrary weight is implicit. The additional
+calculation determines the simultaneous image on the two-sided parity spaces and solves the resulting
+nonabelian subfield determinant problem.
+
+\paragraph{Hyperbolic geometry.}
+The connection with mixed Tate motives is classical \textup{[\src{Gon}{GV}]}. For totally real
+fields the simplex construction of \textup{[\src{Br}{Br}, Theorem 1.2 and Corollary 1.4]}
+already gives determinants for the leading terms at $1-n$ for odd $n\ge3$, hence for the values
+at $n$ by the functional equation. Peng \textup{[\src{XP1}{XP2}, Corollary 5.1, Lemma 5.2 and Theorem
+5.3]} treats three-dimensional volumes, a rank formula with Chern--Simons values and a
+classification for invariant trace fields with one complex place. In particular the
+one-complex-place representation phenomenon predates \S~6. For even $r$ the field $\ell$ in
+\eqref{eq:25} has exactly one complex place. Its unique antisymmetric line is the corresponding
+line in the permutation module, here obtained from the quadratic tower. Odd $r$ uses instead a
+single split place and the positive eigenspace in the signed representation, with the inner case
+separate. Section 6 uses \textup{[\src{BE}{BE}]} in dimensions at least five, treats all these
+dimensions together and makes no claim for triality, nonarithmetic lattices, Chern--Simons
+values or three-manifolds.
+Emery \textup{[\src{BE}{Em}, Theorem 1.3]} gives rational proportionality to an arithmetic
+covolume for quasi-arithmetic lattices in the specified admissible
+group. Theorem~D concerns arithmetic lattices only. In particular, it
+offers no general classification for nonarithmetic manifolds.
+
+\section{Finite algebraic verification}\label{sec:checks}
+
+The companion program \texttt{verify.py} checks finite consequences of
+the algebra and the examples. Its two modes share the group laws, subgroup
+enumeration, elementary arithmetic, Hermite reduction and negative controls.
+They obtain the character data, the projected kernels, the determinant
+factors and the septic power sums by different methods. We describe the
+mathematics of the checks to make their scope precise.
+
+\subsection{Two computations of the character data}
+
+\paragraph{Characters.}
+For a permutation character $\chi_H$ the subgroup average of each irreducible gives
+$m_{H,\rho}$. The first computation uses character tables, rational elimination and Newton
+identities on a group algebra element supported on the parity summand. A quadratic character
+value is stored as $a+bw$ with $w^2=w+k$, where $k=-1,1,-2$ for $A_4,A_5,\mathrm{GL}_3(\mathbb
+F_2)$ respectively. Field conjugation sends $w$ to $1-w$. Both block determinants are retained
+separately.
+The character rows are tested for class constancy and orthogonality.
+The checks also include the number of complex blocks, the sum of their
+squared degrees, the Frobenius--Schur indicators and the ranks on cyclic
+subgroups.
+
+\paragraph{Fixed cosets.}
+The second computation obtains $\chi_H$ by counting fixed cosets. For a virtual character
+$\chi=\sum b_\rho\chi_\rho$, orthogonality of matrix coefficients shows that $\chi(g)+s\chi(cg)$
+vanishes identically precisely when $b_\rho=0$ on $I_n$. Indeed this is the sum of the trace
+functions of $b_\rho(1+s\rho(c))\rho(g)$. The matrices $\bigoplus_\rho\rho(g)$ span the split
+group algebra. Pairing with each matrix unit proves the criterion. This gives the projected
+integer kernels without a character table.
+For both routes, augment the matrix of rows by the identity and apply
+unimodular row operations to its first block. The rows that vanish in this
+block give a basis for the integral relations in the other block. Indeed
+any integral relation has integral coordinates in the new basis, and its
+coordinates on the nonzero echelon rows must vanish. A second Hermite
+reduction gives the canonical lattice basis. This is a test of the
+integral kernel. The polynomial ideal uses all the binomials of
+Lemma~\ref{lem:toric}.
+
+\paragraph{Independent recovery from the center.}
+To recover the blocks independently, fuse conjugacy classes under powers prime to the element
+order. Each fused class sum acts centrally by an integer of absolute value at most its size, by
+cyclotomic invariance, integrality and unitarity. The fused sums separate character orbits.
+Indeed a primitive rational central idempotent is the sum of the complex central idempotents for
+one orbit, and its coefficients are constant on fused classes. Thus their span is exactly this
+split rational subalgebra of the center. Simultaneous eigenspaces there are lines. If $f$ is a
+nonzero coefficient vector on one line, multiplication by it on the full center has rank $h$,
+the orbit size. The idempotent formula gives the orbit character sum $hD f(g)/f(1)$, where $D$
+is the common degree. Its squared character norm $h$ gives $D^2=|G|f(1)^2/(h\sum_g f(g)^2)$. In
+these groups a nonsingleton orbit is a single pair on two classes interchanged by powering. Its
+character difference is supported on these classes with opposite values. Its squared norm is
+two, so on a class of size $b$ its value has square $|G|/b$ in the real case and $-|G|/b$ in the
+nonreal case. This recovers both traces up to ordering.
+Here the character sum is invariant under inversion, which accounts for
+the possible $g^{-1}$ in the central idempotent formula. The last splitting
+procedure uses the specific power classes in the ten groups of the table.
+
+\subsection{Determinants, resolvents and the checks on signs}
+
+The integral specialization is $(1+sc)q(1+sc)$ with $q$ equal to 29 times the identity plus six
+signed terms of total absolute coefficient at most 21. In a unitary model the Hermitian part on
+the selected space is positive definite. The real determinants and the products over each
+conjugate pair are therefore positive. In the second computation signed $H\backslash G/\langle
+c\rangle$ coordinates give the whole determinant directly by integer elimination. An orbit with
+conflicting signs contributes zero coordinates. Right multiplication by the specialization on
+$\mathbb Q[G]e$ acts on a split matrix summand $\End(S_\rho)e$ by right multiplication on its
+row factor. Its matrix there is the transpose of the restricted operator on $eS_\rho$, so the
+determinant agrees with the trace calculation.
+
+Integer row operations on~\eqref{eq:24} and exact positive roots recover the orbit products by
+full column rank from \S~4.2. For a pair the exterior trace identities through degree three
+split the product and check its norm. The first computation starts with the individual traces
+and multiplies the resulting determinants. These numerical checks are at one specialization per
+group, involution class and parity. Genericity comes from Sections~3 and~5 under (H-P03).
+
+More explicitly, the six coefficients of $q-29\cdot 1$ in the order
+used by the program are $1,-2,3,4,-5,6$. In a group of order $N$, with
+the identity indexed by zero, their indices are
+$1+((3j^2+11j+7)\bmod(N-1))$ for $0\le j\le5$.
+Repeated indices are added. On the selected subspace the Hermitian part
+of the compression of $q$ is bounded below by $(29-21)I$.
+For a real determinant the positive real eigenvalues and pairs of
+nonreal conjugates give a positive product. For a complex pair one
+uses its norm. If $t_j$ is the trace of the $j$th power of a restricted
+operator, the exterior traces in dimensions one through three are
+\[
+ t_1,\qquad (t_1^2-t_2)/2,\qquad
+ (t_1^3-3t_1t_2+2t_3)/6.
+\]
+These suffice for the split pairs here. The doubled projection $A$ of
+\eqref{eq:23} satisfies $A^2=2A$, so $\rank A=\operatorname{tr}(A)/2$.
+The program compares this count with the double-coset count and~\eqref{eq:22}.
+
+The septic resolvent uses the power sums in \S~4.4 in one computation and the additive action of
+the companion matrix on the exterior cube in the other. The latter sends $x\wedge y\wedge z$ to
+$Ax\wedge y\wedge z+x\wedge Ay\wedge z+x\wedge y\wedge Az$, with eigenvalues the triple sums.
+Arithmetic equivalence, the tower examples and the sign calculations are also checked on the
+finite data. These computations do not test the period orbit hypothesis, the comparison
+functors, or the arithmetic covolume theorem.
+
+\subsection{Enumeration and reproducibility}
+
+The program enumerates all $379$ subgroups of the ten groups below and
+uses representatives of their $113$ conjugacy classes. Conjugate subgroups
+repeat a row. To restore all relations, lift the representative relations
+and add the differences between each repeated row and its representative.
+There are $35$ conjugacy classes of elements $c$ with $c^2=1$, counting
+the identity in each group. For both signs the program evaluates the
+invariant determinant at every subgroup representative, giving $990$
+specializations in total.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+$G$ & $|G|$ & $h$ & $h_0$ & $t$ & $N_D$ & $R$ & Ranks (even, odd)\\
+\midrule
+$S_3$ & 6 & 6 & 4 & 2 & 16 & 3 & $(0,3),(2,2)$\\
+$C_2^2$ & 4 & 5 & 5 & 4 & 40 & 4 & $(0,4),(2,2)^{(3)}$\\
+$C_2^3$ & 8 & 16 & 16 & 8 & 256 & 8 & $(0,8),(4,4)^{(7)}$\\
+$D_4$ & 8 & 10 & 8 & 4 & 64 & 5 & $(0,5),(3,3),(3,3),(1,4)$\\
+$A_4$ & 12 & 10 & 5 & 2 & 20 & 3 & $(0,3),(1,3)$\\
+$Q_8$ & 8 & 6 & 6 & 2 & 24 & 5 & $(0,5),(1,4)$\\
+$S_4$ & 24 & 30 & 11 & 3 & 66 & 5 & $(0,5),(4,4),(2,5)$\\
+$A_5$ & 60 & 59 & 9 & 2 & 36 & 4 & $(0,4),(3,4)$\\
+$\mathrm{GL}_3(\mathbb F_2)$ & 168 & 179 & 15 & 2 & 60 & 5 & $(0,5),(4,5)$\\
+$\mathrm{Aff}(\mathbb Z/8)$ & 32 & 58 & 34 & 6 & 408 & 11 & $(0,11),(1,10),(7,7),(6,6),(7,7),(7,7)$\\
+\midrule
+Total & & 379 & 113 & 35 & 990 & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Here $h$ counts subgroups, $h_0$ their conjugacy classes, $t$ the
+classes of $c$, and $N_D=2h_0t$. The product rank is $R$.
+The last column follows the order of the output, beginning with the
+identity. A superscript in parentheses counts repetitions. Here $D_4$
+is the dihedral group of order eight.
+
+Both Gassmann pairs have product rank one. The families of
+Section~\ref{sec:families}, with the last tower repeated in each
+dimension, have relation vector $(0,0,1,-1)$ in each block, ranks
+$3,3,3$ and combined rank $9$. The output includes $66$ distinct named
+negative controls. Each tests a false alternative on explicit data.
+For instance $11+17i$ must project to $17i$ in even weight and to $11$
+in odd weight. Merely testing that both signs together exhaust all
+columns would miss a swap. Other controls distinguish the two classes
+of involutions in $S_4$, reject a changed constant term in the septic
+resolvent and test the effect of omitting the curvature conversion.
+The complete names are the entries of \texttt{payload.controls}.
+
+Both modes and the default invocation with and without Python optimization
+return the same bytes. The syntax check finds no floating or complex
+constants, true divisions, assertions, \texttt{try} statements, or
+forbidden imports or calls. Failed arithmetic checks
+raise exceptions even with optimization enabled. The following SHA-256
+digests refer to the distributed source, the entire standard output
+including its final line feed, and the canonical JSON payload without a
+line feed, respectively. Canonical serialization uses sorted keys, ASCII
+escapes and no optional whitespace.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr l@{}}
+\toprule
+Object & Bytes & SHA-256\\
+\midrule
+Source & 43346 & \texttt{340c1b1ef94c00bbc330d91bcf3c42de5a4ea598eeee48f012c6bff55db34378}\\
+Output & 85802 & \texttt{6ff9c329616e6cdd32e9c310efbbb7011017713a82de9d198a639b5c38587886}\\
+Payload & 85689 & \texttt{dcc1064651e1db3d0b0a2ee2865e9bc6fb8cd50b7119133dbfef7e630c704677}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No numerical approximation to a period, zeta value or covolume enters
+these checks. The realization arguments, the orbit hypothesis and the
+passage from the arithmetic volume formula to the determinant factors
+lie outside the program. There is no machine-checked proof of
+Theorems~A--D in this work.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{KRS0, KRS}
+\small
+\setlength{\itemsep}{6pt}
+\setlength{\parsep}{2pt}
+\raggedright
+
+\bibitem[B74, B77]{B74}
+A.~Borel,
+\href{https://www.numdam.org/item/ASENS_1974_4_7_2_235_0/}{\emph{Stable real cohomology of arithmetic groups}},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{7} (1974), no.~2, 235--272.
+\par
+A.~Borel,
+\href{https://www.numdam.org/item/ASNSP_1977_4_4_4_613_0/}{\emph{Cohomologie de $\mathrm{SL}_n$ et valeurs de fonctions z\^eta aux points entiers}},
+Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{4} (1977), no.~4, 613--636.
+\href{https://www.numdam.org/item/ASNSP_1980_4_7_2_373_0/}{Errata},
+ibid. \textbf{7} (1980), no.~2, 373.
+
+\bibitem[BE, Em]{BE}
+M.~Belolipetsky and V.~Emery,
+\href{https://doi.org/10.1112/plms/pds009}{\emph{On volumes of arithmetic quotients of $\mathrm{PO}(n,1)^\circ$, $n$ odd}},
+Proc. London Math. Soc. (3) \textbf{105} (2012), no.~3, 541--570.
+\href{https://arxiv.org/abs/1001.4670}{arXiv:1001.4670}.
+\par
+V.~Emery,
+\href{https://doi.org/10.1007/s00029-017-0308-8}{\emph{On volumes of quasi-arithmetic hyperbolic lattices}},
+Selecta Math. (N.S.) \textbf{23} (2017), no.~4, 2849--2862.
+\href{https://arxiv.org/abs/1603.07349}{arXiv:1603.07349}.
+
+\bibitem[BG]{BG}
+J.~I.~Burgos Gil,
+\href{https://doi.org/10.1090/crmm/015}{\emph{The Regulators of Beilinson and Borel}},
+CRM Monograph Series \textbf{15}, American Mathematical Society, 2002.
+
+\bibitem[Br]{Br}
+F.~C.~S.~Brown,
+\href{https://doi.org/10.1007/s00222-012-0444-x}{\emph{Dedekind zeta motives for totally real number fields}},
+Invent. Math. \textbf{194} (2013), no.~2, 257--311.
+\href{https://arxiv.org/abs/0804.1654}{arXiv:0804.1654}.
+
+\bibitem[CD, CDM]{CD}
+D.-C.~Cisinski and F.~D\'eglise,
+\href{https://doi.org/10.1112/S0010437X15007459}{\emph{\'Etale motives}},
+Compos. Math. \textbf{152} (2016), no.~3, 556--666.
+\href{https://arxiv.org/abs/1305.5361}{arXiv:1305.5361}.
+\par
+D.-C.~Cisinski and F.~D\'eglise,
+\href{https://doi.org/10.1007/978-3-030-33242-6}{\emph{Triangulated Categories of Mixed Motives}},
+Springer Monographs in Mathematics, Springer, 2019.
+\href{https://arxiv.org/abs/0912.2110}{arXiv:0912.2110}.
+
+\bibitem[CMRR]{CMRR}
+S.~Charlton, A.~Matveiakin, D.~Radchenko and D.~Rudenko,
+\href{https://doi.org/10.1093/imrn/rnaf361}{\emph{The Hopf algebra of formal multiple polylogarithms}},
+Int. Math. Res. Not. IMRN \textbf{2026}, no.~2, rnaf361.
+\href{https://arxiv.org/abs/2411.15071}{arXiv:2411.15071}.
+
+\bibitem[Cr, IK]{Cr}
+J.~Cruz,
+\emph{Classification of totally real number fields via their zeta function, regulator, and log-unit lattice},
+\href{https://arxiv.org/abs/2512.03432}{arXiv:2512.03432}.
+\par
+Y.~Iizuka and Y.~Konomi,
+\emph{Algebraic independence of regulators of number fields Galois over the rational number field under the weak Schanuel conjecture},
+\href{https://arxiv.org/abs/2611.41051}{arXiv:2611.41051}.
+
+\bibitem[Del, DM]{Del}
+P.~Deligne,
+\href{https://www.numdam.org/item/PMIHES_1974__44__5_0/}{\emph{Th\'eorie de Hodge, III}},
+Publ. Math. IH\'ES \textbf{44} (1974), 5--77.
+\par
+P.~Deligne and J.~S.~Milne,
+\href{https://doi.org/10.1007/978-3-540-38955-2_4}{\emph{Tannakian categories}},
+in \emph{Hodge Cycles, Motives, and Shimura Varieties},
+Lecture Notes in Math. \textbf{900}, Springer, 1982, 101--228.
+
+\bibitem[DF, Dup]{DF}
+C.~Dupont and J.~Fres\'an,
+\href{https://doi.org/10.46298/epiga.2025.11558}{\emph{A construction of the polylogarithm motive}},
+\'Epijournal G\'eom. Alg\'ebrique \textbf{9} (2025), article~3.
+\href{https://arxiv.org/abs/2305.00789}{arXiv:2305.00789}.
+\par
+C.~Dupont, \emph{An introduction to mixed Tate motives},
+\href{https://arxiv.org/abs/2404.03770}{arXiv:2404.03770}.
+
+\bibitem[DG]{DG}
+P.~Deligne and A.~B.~Goncharov,
+\href{https://arxiv.org/abs/math/0302267}{\emph{Groupes fondamentaux motiviques de Tate mixte}},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{38} (2005), no.~1, 1--56.
+
+\bibitem[FS, V]{FS}
+E.~M.~Friedlander and A.~Suslin,
+\href{https://doi.org/10.1016/S0012-9593(02)01109-6}{\emph{The spectral sequence relating algebraic $K$-theory to motivic cohomology}},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{35} (2002), no.~6, 773--875.
+\par
+V.~Voevodsky,
+\href{https://doi.org/10.4007/annals.2011.174.1.11}{\emph{On motivic cohomology with $\mathbb Z/l$-coefficients}},
+Ann. of Math. (2) \textbf{174} (2011), no.~1, 401--438.
+
+\bibitem[Go]{Go}
+D.~Goel,
+\href{https://doi.org/10.5281/zenodo.25141986}{\emph{Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field}},
+Zenodo preprint, December 12, 2026,
+\href{https://doi.org/10.5281/zenodo.25141986}{doi:10.5281/zenodo.25141986}.
+
+\bibitem[Gon, GV]{Gon}
+A.~B.~Goncharov,
+\href{https://arxiv.org/abs/0803.0297}{\emph{Hodge correlators}},
+J. Reine Angew. Math. \textbf{748} (2019), 1--138.
+\par
+A.~B.~Goncharov,
+\href{https://arxiv.org/abs/alg-geom/9601021}{\emph{Volumes of hyperbolic manifolds and mixed Tate motives}},
+J. Amer. Math. Soc. \textbf{12} (1999), no.~2, 569--618.
+
+\bibitem[HW]{HW}
+A.~Huber and G.~W\"ustholz,
+\href{https://doi.org/10.1017/9781009019729}{\emph{Transcendence and Linear Relations of 1-Periods}},
+Cambridge Tracts in Math. \textbf{227}, Cambridge University Press, 2022.
+\href{https://arxiv.org/abs/1805.10104}{arXiv:1805.10104}.
+
+\bibitem[KRS0, KRS]{KRS0}
+A.~Kupers, D.~Rudenko and I.~Sierra,
+\emph{The Goncharov Lie coalgebra of a field},
+\href{https://arxiv.org/abs/2606.23863}{arXiv:2606.23863}.
+\par
+A.~Kupers, D.~Rudenko and I.~Sierra,
+\emph{Mixed Tate motives over number fields},
+\href{https://arxiv.org/abs/2608.26392}{arXiv:2608.26392}.
+
+\bibitem[NSW]{NSW}
+J.~Neukirch, A.~Schmidt and K.~Wingberg,
+\href{https://doi.org/10.1007/978-3-540-37889-1}{\emph{Cohomology of Number Fields}},
+second edition, Grundlehren der mathematischen Wissenschaften \textbf{323}, Springer, 2008.
+
+\bibitem[P03]{P03}
+OpenAI,
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}{\emph{Monodromy and algebraic relations among periods}},
+preprint collection, December 11, 2026, \S\S~5.3 and 8.1, Theorem~7.3 on p.~41.
+
+\bibitem[P05]{P05}
+OpenAI,
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf}{\emph{The Mumford--Tate conjecture for abelian varieties}},
+preprint collection, December 11, 2026, \S~1.1, Theorem~1.2 on p.~2.
+
+\bibitem[P06]{P06}
+OpenAI,
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}{\emph{Algebraic independence of odd zeta values}},
+preprint collection, December 11, 2026, \S\S~3--5 and Appendix~A.
+
+\bibitem[P07]{P07}
+OpenAI,
+\href{https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf}{\emph{The conjectures of Leopoldt and Gross--Kuz'min}},
+preprint collection, December 11, 2026, \S~15, pp.~72--76.
+
+\bibitem[Pe, BdS]{Pe}
+R.~Perlis,
+\href{https://doi.org/10.1016/0022-314X(77)90070-1}{\emph{On the equation $\zeta_K(s)=\zeta_{K'}(s)$}},
+J. Number Theory \textbf{9} (1977), no.~3, 342--360.
+\par
+W.~Bosma and B.~de Smit,
+\href{https://www.math.ru.nl/~bosma/pubs/ANTS2002.pdf}{\emph{On arithmetically equivalent number fields of small degree}},
+in \emph{Algorithmic Number Theory, ANTS V}, Lecture Notes in Comput. Sci. \textbf{2369},
+Springer, 2002, 67--79.
+
+\bibitem[Q, So]{Q}
+D.~Quillen,
+\href{https://doi.org/10.2307/1970825}{\emph{On the cohomology and $K$-theory of the general linear groups over a finite field}},
+Ann. of Math. (2) \textbf{96} (1972), no.~3, 552--586.
+Also
+\href{https://doi.org/10.1007/BFb0067053}{\emph{Higher algebraic $K$-theory I}}
+and
+\href{https://doi.org/10.1007/BFb0067056}{\emph{Finite generation of the groups $K_i$ of rings of algebraic integers}},
+Lecture Notes in Math. \textbf{341}, Springer, 1973, 85--147 and 179--198.
+\par
+C.~Soul\'e,
+\href{https://doi.org/10.1007/BF01406843}{\emph{$K$-th\'eorie des anneaux d'entiers de corps de nombres et cohomologie \'etale}},
+Invent. Math. \textbf{55} (1979), no.~3, 251--295.
+
+\bibitem[SGA4]{SGA4}
+M.~Artin, A.~Grothendieck and J.-L.~Verdier (eds.),
+\href{https://doi.org/10.1007/BFb0070714}{\emph{Th\'eorie des topos et cohomologie \'etale des sch\'emas}},
+tome~3, Lecture Notes in Math. \textbf{305}, Springer, 1973, Expos\'e~XVI.
+
+\bibitem[XP1, XP2]{XP1}
+Xuyang Peng,
+\href{https://github.com/Galuisss/papers/blob/main/zagiers-dilogarithm-conjecture-and-relations-among-single-valued-polylogarithms.pdf}{\emph{Zagier's dilogarithm conjecture and relations among single-valued polylogarithms}},
+preprint, December 13, 2026.
+\par
+Xuyang Peng,
+\href{https://github.com/Galuisss/papers/blob/main/chern-simons-rationality-and-volumes-of-galois-conjugates.pdf}{\emph{Chern--Simons rationality and volumes of Galois conjugates}},
+preprint, December 13, 2026.
+
+\end{thebibliography}
+
+\end{document}
