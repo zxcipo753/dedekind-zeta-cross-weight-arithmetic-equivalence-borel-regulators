@@ -40,15 +40,17 @@ venv/
 build/
 dist/
 
-# macOS, editors and local packaging
+# macOS and editors
 .DS_Store
 ._*
 *.swp
 *~
+
+# Local archives and packaging files
 release/
 *_LOCAL_ONLY*
 
-# Distribution files
+# Distribution files in the repository root
 !/main.tex
 !/main.pdf
 !/verify.py

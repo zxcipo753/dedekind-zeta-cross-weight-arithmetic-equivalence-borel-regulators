@@ -732,7 +732,19 @@ def septic(primary):
     r = [1]
     for n in range(1, 36):
         r.append(exact(-sum(r[n-j]*power[j] for j in range(1, n+1)), n))
-    check(not rempoly(r, z, 0), "septic resolvent divisor")
+    # Divide by the monic line polynomial, retaining zero coefficients.
+    residual = r[:]
+    quotient = []
+    for i in range(len(r)-len(z)+1):
+        q = residual[i]
+        quotient.append(q)
+        for j, coeff in enumerate(z):
+            residual[i+j] -= q*coeff
+    check(not any(residual), "septic resolvent divisor")
+    printed = (1, 0, 0, -14, 0, 42, -63, 897, -1176, 588, -10668, 14700, -51345, 62538,
+               -179421, 293706, -487452, 760116, -956137, 1472415, -1497363, 1674299,
+               -1568784, 1154832, -876624, -7056, 110880, -4032, -3456)
+    check(tuple(quotient) == printed, "septic quotient in descending order")
     a, b = [x % 5 for x in r], [((35-j)*x) % 5 for j, x in enumerate(r[:-1])]
     while b and b[0] == 0:
         b.pop(0)
@@ -754,7 +766,8 @@ def septic(primary):
             check(len(double) == 7 and len({min(y-x, 7+x-y) for x, y in double}) == 1,
                   "cycle obstruction")
     check((len(edgesets), fano) == (5, 2), "Fano alternatives")
-    return {"point": f, "line": z, "triple_sums": r, "modular_factors": {str(p): v for p, v in factors.items()},
+    return {"point": f, "line": z, "triple_sums": r, "quotient": quotient,
+            "modular_factors": {str(p): v for p, v in factors.items()},
             "cyclic_systems": len(edgesets), "fano": fano}
 
 
@@ -862,6 +875,81 @@ def volume_family(g, data, primary):
     return {"subgroups": fields, "families": out, "combined": cross}
 
 
+# Fixed independently of the predicates so omissions and renamings fail.
+EXPECTED_CONTROLS = (
+    "A5 conjugate columns raise rational rank",
+    "A5 real character implies rational",
+    "Schur index divides regular exponent twice",
+    "Tate translation alters even projection",
+    "Tate translation alters odd projection",
+    "accept every cyclic triple system",
+    "add individual ranks for products",
+    "all dihedral involutions conjugate",
+    "all embeddings free",
+    "allow 3D under higher volume formula",
+    "allow compact real outer places for inner type",
+    "allow even-rank inner group",
+    "allow totally real quadratic for 7D over Q",
+    "allow trialitarian D4",
+    "alter a line-sum resolvent constant",
+    "both parities disjoint",
+    "comparison times inverse differs from identity",
+    "conjugation central in S3",
+    "count a degree twice after taking invariants",
+    "count cubic triality as quadratic",
+    "count two covers twice",
+    "discard the trivial summand in odd weight",
+    "distinguish Perlis octics by splitting",
+    "distinguish Perlis septics by products",
+    "drop a cubic copy in the Brauer identity",
+    "drop nonreal A4 conjugate block",
+    "dual parity swap preserves real even rank",
+    "duplicate transitive rows are independent",
+    "even detects real trivial constituent",
+    "even separates all totally real fields",
+    "fake sign induced from identity",
+    "forget curvature conversion",
+    "identify Fano point and plane stabilizers up to conjugacy",
+    "incorrect Tate twist of inverse comparison",
+    "incorrect even projection",
+    "incorrect inverse comparison on the dual",
+    "incorrect left translation of twisted entry",
+    "incorrect odd projection",
+    "incorrect real scalars in weights two through five",
+    "inner Euler factor cancels",
+    "integral basis from arbitrary independent multiples",
+    "merge different weights into one variable",
+    "merge equal characters across 5D and 9D",
+    "multiplicity size is determinant exponent",
+    "negative eigenvectors discarded by real conjugation",
+    "nonidempotent sign projection",
+    "octic complement has fixed point",
+    "odd cubic has only its complex row",
+    "odd distinguishes imaginary quadratic from Q",
+    "odd loses a totally real column",
+    "one entry per extension survives",
+    "one-motive weight difference four",
+    "opposite left character has same spherical dimension",
+    "point roots are the line sums",
+    "put pi power n times field degree on noncritical values",
+    "quaternionic simple has real type",
+    "rank two for odd proportional characters",
+    "replace left by right averaging on the cyclic module",
+    "right symmetry implies left symmetry",
+    "same order implies Gassmann",
+    "singleton odd equality is full Brauer",
+    "square dimension of K is commutant",
+    "swap odd signature at degree three",
+    "symmetric quartic involutions interchangeable",
+    "three-cycle admissible conjugation",
+    "unhalved projection fixes its image",
+    "unpaired Betti lifts give exact conjugation",
+    "use field sum for outer factor",
+    "use two odd weights for detection",
+    "zero by zero determinant is zero",
+)
+
+
 def controls(groups, gs, pairs, volumes):
     """Each predicate states a wrong alternative on explicit input."""
     out = []
@@ -915,16 +1003,43 @@ def controls(groups, gs, pairs, volumes):
     def project(a, s):
         return scale(Fraction(1, 2), plus(a, scale(s, conj(a))))
     a = (11, 17)
-    reject("real part for even", project(a, -1) == (11, 0))
-    reject("imaginary part for odd", project(a, 1) == (0, 17))
-    reject("Tate translation alters even projection", project((20, 17), -1) != project(a, -1))
-    reject("Tate translation alters odd projection", project((11, 22), 1) != project(a, 1))
+    p_even, p_odd = project(a, -1), project(a, 1)
+    reject("incorrect even projection", p_even != (0, 17))
+    reject("incorrect odd projection", p_odd != (11, 0))
+    reject("nonidempotent sign projection",
+           project(p_even, -1) != p_even or project(p_odd, 1) != p_odd)
+    reject("Tate translation alters even projection", project((20, 17), -1) != p_even)
+    reject("Tate translation alters odd projection", project((11, 22), 1) != p_odd)
+    unpaired = plus(conj(a), (6, 0))
     reject("unpaired Betti lifts give exact conjugation",
-           plus(conj(a), (6, 0)) == conj(a))
-    reject("unhalved projection fixes its image", scale(2, project(a, 1)) == project(a, 1))
-    t = -9
-    reject("inverse comparison retains extension entry", -Fraction(11, t) == 11)
-    reject("dual twist preserves the off diagonal sign", -t*(-Fraction(11, t)) == -11)
+           scale(Fraction(1, 2), plus(a, scale(-1, unpaired))) == p_even)
+    reject("unhalved projection fixes its image",
+           plus(p_odd, conj(p_odd)) == p_odd or plus(p_even, scale(-1, conj(p_even))) == p_even)
+    # Multiply by i^(1-n) via n-1 exact quarter turns.
+    scalars = []
+    for n in range(2, 6):
+        x, y = project(a, (-1)**(n-1))
+        for _ in range(n-1):
+            x, y = y, -x
+        check(y == 0, "real projected scalar")
+        scalars.append(x)
+    reject("incorrect real scalars in weights two through five", scalars != [17, -11, -17, 11])
+
+    def product(left, right):
+        return [[sum(x*y for x, y in zip(row, col)) for col in zip(*right)] for row in left]
+    alpha, t, u = 11, -9, 2
+    identity = [[1, 0], [0, 1]]
+    C = [[t, alpha], [0, 1]]
+    P = [[Fraction(1, t), Fraction(-alpha, t)], [0, 1]]
+    reject("comparison times inverse differs from identity", product(C, P) != identity)
+    twisted = [[t*x for x in row] for row in P]
+    reject("incorrect Tate twist of inverse comparison", twisted != [[1, -11], [0, -9]])
+    dual = transpose(C)
+    reject("incorrect inverse comparison on the dual",
+           dual != [[-9, 0], [11, 1]] or product(transpose(P), dual) != identity)
+    translated = product([[1, u], [0, 1]], twisted)
+    reject("incorrect left translation of twisted entry",
+           u == 0 or translated[0][1] != -alpha+t*u or translated[0][1] != -29)
     reject("one-motive weight difference four", -4 in {i-j for i in range(-2, 1)
                                                          for j in range(-2, 1)})
     x = g.orders.index(3)
@@ -985,8 +1100,9 @@ def controls(groups, gs, pairs, volumes):
     reject("point roots are the line sums", not rempoly(septic_data["triple_sums"],
                                                          septic_data["point"], 0))
     reject("accept every cyclic triple system", septic_data["cyclic_systems"] == septic_data["fano"])
-    check(len(out) >= 35, "semantic controls")
-    return sorted(out)
+    out.sort()
+    check(tuple(out) == EXPECTED_CONTROLS, "control inventory")
+    return out
 
 
 def audit():
